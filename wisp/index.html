@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://raw.githubusercontent.com/anti-ghostsec/FerroOS/ferro-os/docs/screenshots/heavy-desktop.png">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Wisp", "description": "A small, privacy-focused web browser on WebKitGTK 6 and GTK 4, written in Rust, with a plugin system", "url": "https://anti-ghostsec.github.io/wisp/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Linux", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@id": "https://anti-ghostsec.github.io/#author"}, "sameAs": ["https://github.com/anti-ghostsec/wisp"], "softwareVersion": "build-0b6a074", "downloadUrl": "https://github.com/anti-ghostsec/wisp/releases/latest", "@id": "https://anti-ghostsec.github.io/wisp/#app"}, {"@type": "SoftwareSourceCode", "name": "wisp", "codeRepository": "https://github.com/anti-ghostsec/wisp", "programmingLanguage": "Rust", "author": {"@id": "https://anti-ghostsec.github.io/#author"}, "targetProduct": {"@id": "https://anti-ghostsec.github.io/wisp/#app"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://anti-ghostsec.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Wisp", "item": "https://anti-ghostsec.github.io/wisp/"}]}, {"@type": "Person", "@id": "https://anti-ghostsec.github.io/#author", "name": "anti-ghostsec", "url": "https://anti-ghostsec.github.io/", "sameAs": ["https://github.com/anti-ghostsec"]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Wisp", "description": "A small, privacy-focused web browser on WebKitGTK 6 and GTK 4, written in Rust, with a plugin system", "url": "https://anti-ghostsec.github.io/wisp/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Linux", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@id": "https://anti-ghostsec.github.io/#author"}, "sameAs": ["https://github.com/anti-ghostsec/wisp"], "softwareVersion": "build-f9757df", "downloadUrl": "https://github.com/anti-ghostsec/wisp/releases/latest", "@id": "https://anti-ghostsec.github.io/wisp/#app"}, {"@type": "SoftwareSourceCode", "name": "wisp", "codeRepository": "https://github.com/anti-ghostsec/wisp", "programmingLanguage": "Rust", "author": {"@id": "https://anti-ghostsec.github.io/#author"}, "targetProduct": {"@id": "https://anti-ghostsec.github.io/wisp/#app"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://anti-ghostsec.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Wisp", "item": "https://anti-ghostsec.github.io/wisp/"}]}, {"@type": "Person", "@id": "https://anti-ghostsec.github.io/#author", "name": "anti-ghostsec", "url": "https://anti-ghostsec.github.io/", "sameAs": ["https://github.com/anti-ghostsec"]}]}</script>
 <style>
 :root{--bg:#fbfbf8;--fg:#1d1f21;--muted:#5d6166;--card:#fff;--line:#e3e3dc;--accent:#007a7a;--accent-ink:#fff;--code:#f1f1ec}
 @media (prefers-color-scheme:dark){:root{--bg:#121416;--fg:#e8e8e3;--muted:#9ea3a8;--card:#1a1d20;--line:#2b2f33;--accent:#3cbcbc;--accent-ink:#071414;--code:#202428}}
@@ -68,7 +68,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:22px 0;color:var
 <section class="hero" style="padding-top:12px">
 <h1>🌐 Wisp: small privacy-focused web browser for Linux (Rust, WebKitGTK, GTK 4)</h1>
 <p>A small, privacy-focused web browser on WebKitGTK 6 and GTK 4, written in Rust, with a plugin system</p>
-<div class="facts"><span class="chip">Rust</span><span class="chip">Latest: build-0b6a074</span><span class="chip">Updated 2026-11-10</span></div>
+<div class="facts"><span class="chip">Rust</span><span class="chip">Latest: build-f9757df</span><span class="chip">Updated 2026-11-21</span></div>
 <div class="btns"><a class="btn primary" href="https://github.com/anti-ghostsec/wisp">View source on GitHub</a><a class="btn" href="https://github.com/anti-ghostsec/wisp/releases/latest">Download</a></div>
 </section>
 <article class="readme">
@@ -84,18 +84,24 @@ cargo build --release
 newest <a href="https://github.com/anti-ghostsec/wisp/releases/latest">release</a>,
 built on Debian trixie (<code>.github/build-linux.sh</code>). FerroOS's updater installs
 it from there.</p>
+<p dir="auto">Wisp for Android, on GeckoView with the same Rust core (<code>core/</code>), is in
+<a href="https://github.com/anti-ghostsec/wisp/blob/main/android/README.md"><code>android/</code></a>: <code>android/build-android.sh</code> builds it.</p>
 <div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Privacy defaults</h2><a id="privacy-defaults" class="anchor" aria-label="Permalink: Privacy defaults" href="#privacy-defaults"></a></div>
 <ul dir="auto">
 <li><strong>Private session</strong>: an ephemeral network session, so cookies, cache and
 site storage never touch the disk. Set <code>persistent_profile: true</code> to keep them.</li>
-<li><strong>HTTPS-only</strong>: http:// pages and frames are upgraded before anything is
-sent, sites given as a public IP address included; only this computer,
+<li><strong>HTTPS-only</strong>: http:// pages, frames and everything they load (pictures,
+scripts, requests, ws:// WebSockets) are upgraded before anything is sent, sites given as a public IP address included; only this computer,
 the local network (private and link-local addresses) and <code>.local</code>,
 <code>.onion</code>, <code>.test</code> and <code>localhost</code> names stay on HTTP. If HTTPS fails, a
 warning page lets you continue over HTTP for that host and port, for this
-session only. Only that page's own button can do so: a web page can't
-allow HTTP for another site.</li>
-<li><strong>Tracking parameters</strong> (<code>utm_*</code>, <code>fbclid</code>, <code>gclid</code>, …) are removed from URLs.</li>
+session only (it's kept in memory, never written to disk). Only that
+page's own button can do so: a web page can't allow HTTP for another site.</li>
+<li><strong>.onion addresses</strong> are refused unless the system's proxy (Tor) takes
+them: never asked of the system's DNS servers.</li>
+<li><strong>Tracking parameters</strong> (<code>utm_*</code>, <code>fbclid</code>, <code>gclid</code>, …, in any case) are
+removed from URLs: from links you click and addresses you open before
+they're sent, and from links you share.</li>
 <li><strong>Cookies and tracking</strong>: third-party cookies are blocked, and WebKit's
 Intelligent Tracking Prevention is on.</li>
 <li><strong>Ad &amp; tracker blocking</strong> (the <code>adblock</code> plugin): EasyList, EasyPrivacy and
@@ -103,11 +109,22 @@ uBlock's badware list, about 110k rules, compiled into WebKit's native
 content blocker. Navigating or redirecting to a listed ad or scam domain is
 blocked too.</li>
 <li><strong>Pop-up guard</strong>: a script pop-up to another site (the usual click-hijack or
-pop-under trick) is held behind a bar with <strong>Open</strong> / <strong>Always allow on this
-site</strong>. Normal <code>target=_blank</code> links open as tabs.</li>
+pop-under trick) is held behind a bar with <strong>Open</strong> / <strong>Allow on this
+site</strong> (until Wisp closes). Normal <code>target=_blank</code> links open as tabs.</li>
 <li><strong>Disabled features</strong>: WebGL, WebRTC, WebKit's own credential storage and
-script popups are off. The ad blocker also blocks third-party <code>&lt;a ping&gt;</code>
-beacons.</li>
+script popups are off, and so is <code>&lt;a ping&gt;</code> (no request goes out when you
+click a link that has one). So are WebKit's fixes for particular sites,
+DNS prefetching, prefetch and preconnect hints, and the Web Inspector
+until Ctrl+Shift+I or F12 turns it on for the run.</li>
+<li><strong>Wisp's own pages</strong> (<code>wisp:</code> and plugins' <code>wisp-plugin://</code> pages) can't
+be opened, framed or loaded by web pages, only by Wisp itself.</li>
+<li><strong>Paste and Go</strong> (right-click the address bar) goes at once only for an
+address or words to search for. A copied password (marked secret) is
+never pasted, and text that could be one is put in the bar for you to
+check and press Enter.</li>
+<li><strong>Downloads</strong> aren't added to the desktop's list of recent files, and a
+Windows or Java program (<code>.exe</code>, <code>.msi</code>, <code>.jar</code>, ...) asks before it's
+opened.</li>
 <li><strong>Safer JavaScript</strong> (☰ → <em>Safer JavaScript (slower)</em>, <code>no_jit</code>, off by
 default): scripts run in JavaScriptCore's interpreter only, without the
 JIT compiler that most browser exploits go through. Heavy sites and web
@@ -122,9 +139,21 @@ them, after asking. <strong>Always open</strong> skips the question for that kin
 link (stored in <code>allowed_app_links</code>).</li>
 <li><strong>Files and links from other apps</strong> open as new tabs in the Wisp window
 you're using, not as another browser window.</li>
+<li><strong>Share</strong> (on FerroOS): the toolbar's Share button and ☰ → <em>Share page…</em>
+send the page's address to another program, and a picture's or link's
+right-click menu has <em>Share Picture…</em> and <em>Share Link…</em>. FerroOS's Share
+box asks which program gets it, and that program gets a copy in memory
+(pictures without their location data, unless you untick it). Wisp
+isn't told which program, or whether anything was shared. A picture is
+fetched again for this, with no cookies, and only its page's site as
+Referer. Elsewhere there's no Share box, so no Share in Wisp either.</li>
 <li><strong>Permissions</strong>: geolocation, camera, microphone and notification requests
 are denied.</li>
-<li><strong>Fingerprinting</strong>: the <code>fingerprint-shield</code> plugin reports uniform device values.</li>
+<li><strong>Fingerprinting</strong>: the <code>fingerprint-shield</code> plugin reports common values
+for a few device properties (CPU cores, memory, touch points, color depth)
+and adds faint per-page-load noise to canvas and WebGL readbacks. It is
+partial: fonts, audio, the time zone, screen size and the user agent are
+not covered, and a careful site can tell it is running.</li>
 <li><strong>Search</strong>: the default engine is DuckDuckGo with its ads turned off
 (<code>k1=-1</code>); its upgrade pop-over and feedback button are hidden. Type
 <code>ai</code> and a question in the address bar to ask Duck.ai instead.</li>
@@ -144,11 +173,11 @@ when its tab is hidden; a tab that's playing sound when you leave it is
 kept going, unseen, and goes back to normal when you return or a little
 after it stops.</li>
 <li><strong>Memory limit</strong>: each web process has a soft limit (<code>memory_limit_mb</code>).
-Above it, WebKit drops caches and runs garbage collection.</li>
-<li><strong>Small caches</strong>: the cache model is small (WebKit's document browser: it
-still keeps pictures, so pages that redraw their lists don't fetch them
-again and flash) and there is no back/forward page cache
-(<code>low_memory_cache</code>).</li>
+From 60% of it, WebKit drops caches and runs garbage collection.</li>
+<li><strong>Caches in memory</strong>: decoded pictures are kept (WebKit's web browser
+cache), so big pictures don't pop in again or stutter when scrolled back
+to; in memory only, unless the profile is persistent. There is no
+back/forward cache of whole pages (<code>low_memory_cache</code>).</li>
 <li><strong>Rendering</strong>: page content is drawn by the CPU and the browser UI with
 cairo, which keeps text crisp and keeps GPU drivers out of the UI process.
 Finished frames are composited on the GPU (<code>gpu_compositing</code>, on by
@@ -177,11 +206,17 @@ formatting.</li>
 </ul>
 <div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Bookmarks &amp; passwords</h2><a id="bookmarks--passwords" class="anchor" aria-label="Permalink: Bookmarks &amp; passwords" href="#bookmarks--passwords"></a></div>
 <p dir="auto">The <code>bookmarks</code> (Ctrl+D, Ctrl+Shift+O) and <code>passwords</code> plugins sync through
-xBrowserSync, end-to-end encrypted. You don't need to set anything up: an
-account is created the first time you save something. To use your own sync
-ID and password, open ☰ → <strong>Sync account…</strong>. A sync service must be reached
+xBrowserSync, end-to-end encrypted, once you set it up in ☰ → <strong>Sync
+account…</strong> (create an account, or enter your own sync ID and password). Until
+then nothing is sent anywhere: bookmarks and passwords are kept on this
+computer, encrypted, and go up with the first sync. A sync service must be reached
 over <code>https://</code> (one on this computer, or a <code>.onion</code> address, may be
 <code>http://</code>).</p>
+<p dir="auto">The sync password is all that protects your data on the service: the key
+comes from it by PBKDF2-SHA256 (250,000 rounds, salted with the sync ID), as
+xBrowserSync's apps do, so someone holding a copy can try passwords at
+leisure. The one Wisp makes is random and strong; if you use your own, make
+it long (a passphrase of five or more random words).</p>
 <p dir="auto">Wisp keeps an encrypted copy of your synced data in
 <code>~/.local/share/wisp/sync-cache.json</code>, so logins and bookmarks are available
 instantly. Changes are saved locally first and uploaded in the background;
@@ -196,10 +231,13 @@ then the newest saved), and links to the password manager
 Right-clicking a text field also offers <strong>Fill saved login…</strong> and <strong>Generate
 strong password</strong>. A lone password field while you're logged in (a "confirm
 your password" prompt) is never filled automatically or offered for saving.</p>
+<p dir="auto">Logins are only filled when you pick one: the key button's list opens when
+you click into a login field, and nothing is put into a page before that.</p>
 <p dir="auto">Local servers work too, over plain HTTP: <code>localhost</code>, <code>*.localhost</code>,
-<code>*.test</code> and IP addresses (a dev server, your router), each address and port
-with its own logins. Other plain-HTTP sites are left alone, since a password
-sent there isn't encrypted.</p>
+<code>*.test</code> and loopback or private-network addresses (a dev server, your
+router), each address and port with its own logins. Other plain-HTTP sites,
+public IP addresses among them, are left alone, since a password sent there
+isn't encrypted.</p>
 <p dir="auto"><strong>Importing</strong>: the password manager imports CSV or JSON exports from Firefox,
 Chrome, Edge, Brave, Safari, Proton Pass, Bitwarden and KeePassXC (export
 them unencrypted). The bookmarks page imports the <code>bookmarks.html</code> file
@@ -429,8 +467,8 @@ the box around it instead, or edit the selector by hand. It stays hidden on
 that site from then on, and if it was an overlay that stopped the page from
 scrolling, scrolling works again. <strong>Blocked elements</strong> (in the ☰ menu)
 lists them by site to edit or remove.</p>
-<p dir="auto">A plugin you install with the same id as a built-in one doesn't replace it
-unless you choose <strong>Use Mine Instead</strong> when Wisp asks. See
+<p dir="auto">A plugin you install with the same id as a built-in one (case, <code>-</code> and <code>_</code>
+not counting) never replaces it: it's left out, and Wisp says so. See
 <a href="https://github.com/anti-ghostsec/wisp/blob/main/PLUGINS.md">PLUGINS.md</a> to write your own.</p>
 <div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Releases</h2><a id="releases" class="anchor" aria-label="Permalink: Releases" href="#releases"></a></div>
 <p dir="auto">Every push to <code>main</code> that passes clippy (warnings count) and the tests is

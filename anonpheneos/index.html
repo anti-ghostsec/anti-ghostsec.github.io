@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AnonpheneOS: private, light Android on GrapheneOS with a hidden Secure Folder</title>
+<meta name="description" content="A private, light Android on GrapheneOS: no logs, a hidden Secure Folder with passphrase and keyfiles, a share sheet you choose. Early, early testing.">
+<meta name="keywords" content="grapheneos fork, private android rom, hidden secure folder, no logs android">
+<meta name="author" content="anti-ghostsec">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://anti-ghostsec.github.io/anonpheneos/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="anti-ghostsec">
+<meta property="og:title" content="AnonpheneOS: private, light Android on GrapheneOS with a hidden Secure Folder">
+<meta property="og:description" content="A private, light Android on GrapheneOS: no logs, a hidden Secure Folder with passphrase and keyfiles, a share sheet you choose. Early, early testing.">
+<meta property="og:url" content="https://anti-ghostsec.github.io/anonpheneos/">
+<meta property="og:image" content="https://raw.githubusercontent.com/anti-ghostsec/FerroOS/ferro-os/docs/screenshots/heavy-desktop.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AnonpheneOS: private, light Android on GrapheneOS with a hidden Secure Folder">
+<meta name="twitter:description" content="A private, light Android on GrapheneOS: no logs, a hidden Secure Folder with passphrase and keyfiles, a share sheet you choose. Early, early testing.">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/anti-ghostsec/FerroOS/ferro-os/docs/screenshots/heavy-desktop.png">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "AnonpheneOS", "description": "A private, light Android on GrapheneOS: no logs, a hidden Secure Folder with passphrase and keyfiles, a share sheet you choose. Early, early testing.", "url": "https://anti-ghostsec.github.io/anonpheneos/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Android", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@id": "https://anti-ghostsec.github.io/#author"}, "sameAs": ["https://github.com/anti-ghostsec/AnonpheneOS"], "@id": "https://anti-ghostsec.github.io/anonpheneos/#app"}, {"@type": "SoftwareSourceCode", "name": "AnonpheneOS", "codeRepository": "https://github.com/anti-ghostsec/AnonpheneOS", "programmingLanguage": "Java", "author": {"@id": "https://anti-ghostsec.github.io/#author"}, "targetProduct": {"@id": "https://anti-ghostsec.github.io/anonpheneos/#app"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://anti-ghostsec.github.io/"}, {"@type": "ListItem", "position": 2, "name": "AnonpheneOS", "item": "https://anti-ghostsec.github.io/anonpheneos/"}]}, {"@type": "Person", "@id": "https://anti-ghostsec.github.io/#author", "name": "anti-ghostsec", "url": "https://anti-ghostsec.github.io/", "sameAs": ["https://github.com/anti-ghostsec"]}]}</script>
+<style>
+:root{--bg:#fbfbf8;--fg:#1d1f21;--muted:#5d6166;--card:#fff;--line:#e3e3dc;--accent:#007a7a;--accent-ink:#fff;--code:#f1f1ec}
+@media (prefers-color-scheme:dark){:root{--bg:#121416;--fg:#e8e8e3;--muted:#9ea3a8;--card:#1a1d20;--line:#2b2f33;--accent:#3cbcbc;--accent-ink:#071414;--code:#202428}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}img{max-width:100%;height:auto}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--fg);text-decoration:none;letter-spacing:.2px}
+nav a{margin-left:14px;color:var(--muted);text-decoration:none}nav a:hover{color:var(--accent)}
+.hero{padding:48px 0 24px}.hero h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:0 0 12px}
+.hero p{color:var(--muted);font-size:18px;max-width:680px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;color:var(--muted)}
+h2.group{margin:40px 0 14px;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--fg)}
+.card:hover{border-color:var(--accent)}.card h3{margin:0;font-size:17px}.card p{margin:0;color:var(--muted);font-size:15px}
+.card .meta{font-size:13px;color:var(--muted);margin-top:auto;padding-top:6px}
+.flag{display:grid;grid-template-columns:1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:var(--fg)}
+@media(min-width:760px){.flag{grid-template-columns:1.3fr 1fr;align-items:center}}
+.flag img{border-radius:8px;border:1px solid var(--line)}.flag h3{margin:0 0 6px;font-size:22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.btn{display:inline-block;padding:9px 16px;border-radius:8px;border:1px solid var(--accent);text-decoration:none;font-weight:600}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.crumbs{font-size:14px;color:var(--muted);padding-top:20px}.crumbs a{color:var(--muted)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+article.readme{border-top:1px solid var(--line);margin-top:24px;padding-top:8px;overflow-wrap:anywhere}
+article.readme table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}
+article.readme th,article.readme td{border:1px solid var(--line);padding:6px 10px;vertical-align:top}
+article.readme pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto}
+article.readme code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em}article.readme pre code{padding:0;background:none}
+article.readme blockquote{margin:0;padding:4px 16px;border-left:3px solid var(--line);color:var(--muted)}
+article.readme .markdown-heading{position:relative}article.readme a.anchor{display:none}
+.principles li{margin:6px 0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:22px 0;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">anti-ghostsec</a>
+<nav><a href="/#projects">Projects</a><a href="https://github.com/anti-ghostsec">GitHub</a></nav></div></header>
+<main class="wrap">
+<p class="crumbs"><a href="/">Home</a> › AnonpheneOS</p>
+<section class="hero" style="padding-top:12px">
+<h1>📱 AnonpheneOS: private, light Android on GrapheneOS with a hidden Secure Folder</h1>
+<p>A private, light Android on GrapheneOS: no logs, a hidden Secure Folder with passphrase and keyfiles, a share sheet you choose. Early, early testing.</p>
+<div class="facts"><span class="chip">Java</span><span class="chip">Apache-2.0</span><span class="chip">Updated 2026-11-21</span></div>
+<div class="btns"><a class="btn primary" href="https://github.com/anti-ghostsec/AnonpheneOS">View source on GitHub</a></div>
+</section>
+<article class="readme">
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text">
+<blockquote>
+<p dir="auto">🧪 <strong>Early, early testing.</strong> Nothing here is ready to use. No phone image has been built yet;
+the two system apps run on the Android emulator, and everything else is source that hasn't
+been built. Don't put anything you care about on it.</p>
+</blockquote>
+<p dir="auto">A private, light Android built on top of <a href="https://grapheneos.org" rel="nofollow">GrapheneOS</a>: in full on Pixel
+phones, and as a generic system image (GSI) for most other phones whose bootloader can be
+unlocked (see <a href="#phones">Phones</a>). Its own apps are dark, plain and quiet, in the style of Enclave
+and Whisker. It keeps everything GrapheneOS does (hardened memory allocator, sandboxed Google Play
+only if you want it, network and sensor permissions, storage scopes, duress PIN, auto-reboot) and
+adds:</p>
+<ul dir="auto">
+<li><strong>No logs anywhere.</strong> Nothing an app or the system logs is kept, in memory or on disk. Crash
+reports, ANR traces, dropbox entries and trace files live in RAM and are gone at power off.</li>
+<li><strong>A Secure Folder that stays hidden and can't be guessed.</strong> A separate profile with its own
+encryption key, locked with a 12 to 256 character passphrase plus any number of keyfiles,
+stretched with Argon2id and bound to the phone's security chip. No 4-digit PINs. It isn't a
+tab or a section in the app drawer. You open it the ways Motorola's Secure Folder allows: a
+dialer code you choose, an icon, a disguised icon, or a Quick Settings tile, each one on only
+if you switch it on.</li>
+<li><strong>A share sheet that shows only the apps you chose.</strong> Pick the apps offered when sharing from
+any app, and give single apps their own list. People and recent chats aren't shown.</li>
+<li><strong>Your phone number only goes where you say.</strong> Only the phone-number permission (or being
+the default SMS app) gives an app your number; older apps' general phone permission and SMS
+access give a blank one. You can give any app a blank number instead of the real one, and see
+every app that can get it, and why.</li>
+<li><strong>Mobile data is a permission, off by default.</strong> Installed apps use Wi-Fi until you allow them
+mobile data, so your carrier never carries their traffic and can't attach or confirm your
+number for them ("silent number verification").</li>
+<li><strong>The Secure Folder goes through your VPN.</strong> With no VPN of its own, the folder uses the main
+side's VPN, and the main side's "Block connections without VPN" covers it. A VPN or Tor you run
+inside the folder is carried inside the main VPN, so your carrier sees only the main VPN, and the
+folder's VPN never learns your real address. One switch turns it off
+(<a href="https://github.com/anti-ghostsec/AnonpheneOS/blob/main/docs/design/VPN.md">design</a>).</li>
+<li><strong>Secure deletion.</strong> Deleting the Secure Folder erases its key from the phone's secure hardware.
+Files can be shredded (overwritten, deleted, then the free space trimmed), and the photo trash
+is emptied at every boot instead of after 30 days.</li>
+<li><strong>Lighter.</strong> Screensavers, live wallpapers, printing and system tracing are left out, and no
+system app of AnonpheneOS's own has internet access.</li>
+</ul>
+<blockquote>
+<p dir="auto"><strong>Heads up:</strong> AnonpheneOS is an independent project and isn't affiliated with or endorsed by
+GrapheneOS. It hasn't been audited by an independent security firm, and it hasn't been run
+on a phone yet (see <a href="#known-limits">Known limits</a>). If being found out could put you in
+danger, use GrapheneOS itself until AnonpheneOS has releases with a track record.</p>
+</blockquote>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">What's different from GrapheneOS</h2><a id="whats-different-from-grapheneos" class="anchor" aria-label="Permalink: What's different from GrapheneOS" href="#whats-different-from-grapheneos"></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th></th>
+<th>GrapheneOS</th>
+<th>AnonpheneOS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System and app logs</td>
+<td>Kept in RAM (logd), readable over adb</td>
+<td>Not kept: every log call is a no-op</td>
+</tr>
+<tr>
+<td>Crash reports, ANR traces, dropbox</td>
+<td>Written to <code>/data</code></td>
+<td>RAM only, emptied at every boot</td>
+</tr>
+<tr>
+<td>Tracing (perfetto)</td>
+<td>Available</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Private profile</td>
+<td>Private Space, shown at the bottom of the app drawer</td>
+<td>Secure Folder: hidden, no tab, own app grid</td>
+</tr>
+<tr>
+<td>Private profile's lock</td>
+<td>PIN, pattern or password</td>
+<td>Passphrase (12 to 256 characters) plus optional keyfiles, Argon2id</td>
+</tr>
+<tr>
+<td>Ways into the private profile</td>
+<td>App drawer, Settings</td>
+<td>Dialer code, icon, disguised icon, Quick Settings tile (your choice)</td>
+</tr>
+<tr>
+<td>Share sheet</td>
+<td>Every app that can receive, plus people, with Personal / Private tabs</td>
+<td>Only the apps on your share list (per app if you like), no people, no tabs: only the side you're on, as on Motorola</td>
+</tr>
+<tr>
+<td>Sharing between profiles</td>
+<td>Android's own way</td>
+<td>Also "Into Secure Folder" / "Outside Secure Folder" share targets</td>
+</tr>
+<tr>
+<td>Secure Folder and VPN</td>
+<td>The main VPN doesn't cover the private profile; a VPN inside it goes out on its own</td>
+<td>The folder uses the main VPN; a VPN inside it runs inside the main VPN (switchable)</td>
+</tr>
+<tr>
+<td>Phone number</td>
+<td>Apps with the phone, SMS or phone-number permission</td>
+<td>Only the phone-number permission or the default SMS app; any app can be given a blank number</td>
+</tr>
+<tr>
+<td>Mobile data</td>
+<td>Every app with internet access</td>
+<td>Installed apps only once you allow it (built-in apps always)</td>
+</tr>
+<tr>
+<td>Photo trash</td>
+<td>Emptied after 30 days</td>
+<td>Emptied at every boot, or now from Settings</td>
+</tr>
+<tr>
+<td>Shredding files</td>
+<td>No</td>
+<td>Settings → AnonpheneOS privacy → Shred files</td>
+</tr>
+<tr>
+<td>Lock everything at once</td>
+<td>Restart from the power menu</td>
+<td>Settings → AnonpheneOS privacy → Restart to lock everything</td>
+</tr>
+<tr>
+<td>Phones</td>
+<td>Supported Pixels</td>
+<td>Supported Pixels in full; most unlockable phones as a GSI</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">The Secure Folder</h2><a id="the-secure-folder" class="anchor" aria-label="Permalink: The Secure Folder" href="#the-secure-folder"></a></div>
+<p dir="auto">Open it once from <strong>Settings → AnonpheneOS privacy → Secure Folder</strong>. It asks for a passphrase
+(12 to 256 characters) and, if you like, keyfiles: any files that never change, such as a photo
+or a file on a USB stick. Every keyfile is needed every time, in any order. Then it asks for a
+dialer code.</p>
+<ul dir="auto">
+<li><strong>Its own lock screen.</strong> Passphrase plus keyfiles go through Argon2id (256 MB, 4 passes) into
+a 256-bit credential that Android binds to the phone's security chip. Android's own PIN prompt
+is never used for the folder. Optionally, it deletes itself after 3 to 20 wrong tries in a row.
+How this compares with VeraCrypt, and what it means against quantum computers and forensic
+tools: <a href="https://github.com/anti-ghostsec/AnonpheneOS/blob/main/docs/SECURITY.md">docs/SECURITY.md</a>.</li>
+<li><strong>Ways in</strong> (⋮ → Ways in): dial <code>*#*#&lt;your code&gt;#*#*</code>; a <em>Secure Folder</em> icon; a disguised
+<em>Tools</em> icon; a <em>Tools</em> Quick Settings tile. Only the dialer code is on at first. Your code is
+stored as a salted hash, and any other code does nothing, so the dialer doesn't show whether a
+folder exists.</li>
+<li><strong>Its own grid of apps.</strong> The main launcher never shows them: no work-style tab, no Private
+Space section. Add apps from ⋮ → Add apps; each gets its own empty data. Long-press to remove.</li>
+<li><strong>Locks with the phone.</strong> When the phone locks, the folder stops and its key leaves memory.
+Its notifications stop with it. ⋮ → Lock now locks it at once.</li>
+<li><strong>Moving files.</strong> Inside the folder, share to <em>Outside Secure Folder</em> to save into the main
+side's <code>Download/From Secure Folder</code>. Outside, share to <em>Into Secure Folder</em> (unlock the folder
+first) to save into the folder's <code>Download/Secure Folder</code>.</li>
+<li><strong>Deleting it</strong> (⋮ → Delete Secure Folder) removes its apps and files and erases its key.</li>
+</ul>
+<p dir="auto">More detail: <a href="https://github.com/anti-ghostsec/AnonpheneOS/blob/main/docs/HOW-IT-WORKS.md#secure-folder">docs/HOW-IT-WORKS.md</a>.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">The share list</h2><a id="the-share-list" class="anchor" aria-label="Permalink: The share list" href="#the-share-list"></a></div>
+<p dir="auto"><strong>Settings → AnonpheneOS privacy</strong>:</p>
+<ul dir="auto">
+<li><strong>Share list for every app</strong>: tick the apps the share sheet may offer. Off means every app is
+offered, as on stock Android.</li>
+<li><strong>Share list for one app</strong>: pick an app (say, the camera) and give it its own list; it then
+ignores the every-app list. <em>Use the every-app list</em> drops it again.</li>
+<li><strong>Hide people and chats</strong>: on by default. The share sheet never suggests contacts or recent
+conversations; you pick the person inside the app you share to.</li>
+</ul>
+<p dir="auto">The sending app is taken from who really opened the share sheet, not from what it claims.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Works with the other anti-ghostsec apps</h2><a id="works-with-the-other-anti-ghostsec-apps" class="anchor" aria-label="Permalink: Works with the other anti-ghostsec apps" href="#works-with-the-other-anti-ghostsec-apps"></a></div>
+<ul dir="auto">
+<li><strong><a href="https://github.com/anti-ghostsec/Enclave">Enclave</a></strong> runs inside the Secure Folder. Its own
+folder browser works there, and its share list shows <em>Outside Secure Folder</em> to get files out.</li>
+<li><strong><a href="https://github.com/anti-ghostsec/whisker">Whisker</a></strong> and
+<strong><a href="https://github.com/anti-ghostsec/Torus">Torus</a></strong> work on either side. Give them the Network
+permission (GrapheneOS's per-app toggle) and, for Torus hosting from the phone, let it run in
+the background.</li>
+<li>Logging in these apps is silenced by the system as well, whatever their own settings say.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Phones</h2><a id="phones" class="anchor" aria-label="Permalink: Phones" href="#phones"></a></div>
+<ul dir="auto">
+<li><strong>Pixels that GrapheneOS supports:</strong> the full build, with your own verified-boot keys and a
+relocked bootloader. Strongest.</li>
+<li><strong>Any other phone that shipped with Android 10 or newer and has an unlockable bootloader:</strong> the
+GSI. Every AnonpheneOS feature works, and the folder's lock still goes through the phone's
+own secure hardware. The bootloader usually stays unlocked, and the kernel and firmware stay
+the phone maker's.</li>
+<li><strong>Phones whose bootloader can't be unlocked:</strong> nothing can replace their OS.</li>
+</ul>
+<p dir="auto"><code>scripts/check-phone.sh</code> reads a connected phone's settings over adb (changing nothing) and says
+which fits. Installing: <a href="https://github.com/anti-ghostsec/AnonpheneOS/blob/main/docs/DEVICES.md">docs/DEVICES.md</a>.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Building</h2><a id="building" class="anchor" aria-label="Permalink: Building" href="#building"></a></div>
+<p dir="auto">See <a href="https://github.com/anti-ghostsec/AnonpheneOS/blob/main/docs/BUILDING.md">docs/BUILDING.md</a>. In short, on a Linux PC with about 32 GB of RAM and
+350 GB free:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="scripts/build.sh &lt;Pixel codename | gsi | emulator&gt; &lt;GrapheneOS release tag&gt;"><pre>scripts/build.sh <span class="pl-k">&lt;</span>Pixel codename <span class="pl-k">|</span> gsi <span class="pl-k">|</span> emulator<span class="pl-k">&gt;</span> <span class="pl-k">&lt;</span>GrapheneOS release tag<span class="pl-k">&gt;</span></pre></div>
+<p dir="auto">The phone never needs that much: it only receives the finished image, about 1 to 2 GB. A rented
+cloud machine for a few hours is the usual way to build without such a PC.</p>
+<p dir="auto">There are no prebuilt images yet. Releases will be signed with AnonpheneOS's own keys and built
+from <code>v*</code> tags.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Tests</h2><a id="tests" class="anchor" aria-label="Permalink: Tests" href="#tests"></a></div>
+<p dir="auto">The parts that can be checked without an Android tree are checked on any PC with Python 3:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="python3 -m unittest discover -s tests"><pre>python3 -m unittest discover -s tests</pre></div>
+<p dir="auto">With a JDK and the Android SDK installed, they also run <code>scripts/java-check.py</code>: it compiles
+all the Java against the SDK and runs the crypto checks (Argon2id against RFC 9106's test vector
+and the reference tool, BLAKE2b against RFC 7693 and Python's hashlib).</p>
+<p dir="auto">The apps themselves can be built and run on Google's Android 15 emulator, without building the
+OS: <a href="https://github.com/anti-ghostsec/AnonpheneOS/blob/main/docs/EMULATOR.md">docs/EMULATOR.md</a> lists what's been tested there and what needs a real
+AnonpheneOS build.</p>
+<p dir="auto"><code>scripts/check-hooks-upstream.py</code> fetches only the files the hooks change from AOSP's own
+source server and runs every hook on them, so a moved anchor shows up before a 300 GB sync.</p>
+<p dir="auto">They also cover the share-list format (the same cases the Java code must pass), the source hooks on
+a small fake tree (they go in once, and a moved anchor changes nothing), the manifests and
+resources, the no-logs settings, and a scan for private details.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Known limits</h2><a id="known-limits" class="anchor" aria-label="Permalink: Known limits" href="#known-limits"></a></div>
+<ul dir="auto">
+<li><strong>The OS hasn't been built yet.</strong> The two apps compile against Android's system API and run on
+the Android 15 emulator (docs/EMULATOR.md), but the hooks into GrapheneOS's code have only been
+tried on small copies of that code, and nothing has run on a phone.</li>
+<li><strong>The share sheet's one-side-only hook (no Personal / Private tabs) is written against the
+share sheet's real source but not yet run</strong>: it's Kotlin, which this PC can't compile, and it
+only takes effect in a built image.</li>
+<li><strong>Forget the passphrase or lose a keyfile, and the folder is gone.</strong> There's no recovery.</li>
+<li><strong>No hidden volume or duress passphrase yet</strong> for the folder (GrapheneOS's duress PIN for the
+whole phone still works on Pixels).</li>
+<li><strong>Hooks into GrapheneOS's code are found by name.</strong> <code>scripts/apply.py</code> looks for the methods it
+attaches to (<code>ResolverListController.filterIneligibleActivities</code>,
+<code>ShortcutService.getShareTargets</code>, <code>Settings.Secure</code>). If a GrapheneOS release renames one, it
+stops and says which, without changing anything.</li>
+<li><strong>Mobile data has three gaps.</strong> Built-in apps are always allowed, so calls, texts and the
+carrier's own services work. Android decides "mobile data" by whether a network is metered:
+a mobile plan your carrier marks unmetered isn't covered, and a metered Wi-Fi (a hotspot) is
+closed to those apps too. A VPN running over mobile data counts as mobile data as well.</li>
+<li><strong>The VPN routing for the Secure Folder hasn't run yet.</strong> It changes Android's VPN service and
+netd, so it only works in a built image. One part (sending a folder VPN through an always-on main
+VPN that's down to the "unreachable" network) depends on how netd treats that network and needs
+checking on a device. One VPN per side remains Android's limit until step 3 of the design is built.</li>
+<li><strong>The default phone and SMS apps and the SIM's carrier app can always read the number</strong>
+unless you give them a blank one, which may break MMS or the carrier's features.</li>
+<li><strong>The GSI is weaker than the Pixel build.</strong> Its bootloader stays unlocked, so someone with the
+phone could flash a modified system unnoticed, and the folder is only as strong as the
+phone's own secure hardware plus your passphrase and keyfiles. It's also less tested.</li>
+<li><strong>No logs also means no bug reports.</strong> When something crashes, there's nothing to send. To
+debug, build a <code>userdebug</code> image and set <code>persist.log.tag</code> yourself on a test phone.</li>
+<li><strong>One hidden profile.</strong> Android allows one private profile per phone. A Private Space made in
+Settings has to be deleted before the Secure Folder can be made.</li>
+<li><strong>Shredding on flash can't be complete.</strong> The flash controller keeps old copies of blocks that
+no app can reach. What makes deleted files unreadable is that each file has its own encryption
+key; shredding adds an overwrite and a trim on top.</li>
+<li><strong>Sharing out of the folder hands over a plain copy.</strong> The receiving side's Downloads holds it
+unencrypted by the folder's key (it's still covered by the phone's own encryption).</li>
+<li><strong>The dialer code needs a dialer that sends secret codes.</strong> The included one does; some
+third-party dialers don't.</li>
+<li><strong>No update server yet.</strong> Updates mean building and flashing a new image.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">License</h2><a id="license" class="anchor" aria-label="Permalink: License" href="#license"></a></div>
+<p dir="auto">MIT or Apache-2.0, at your option, for AnonpheneOS's own code. GrapheneOS and AOSP keep their
+own licenses.</p>
+</article></div>
+</article>
+<p><a href="https://github.com/anti-ghostsec/AnonpheneOS">AnonpheneOS on GitHub</a> · <a href="/#projects">More projects</a></p>
+</main>
+<footer><div class="wrap">Open source, no telemetry. Source code on <a href="https://github.com/anti-ghostsec">GitHub</a>.</div></footer>
+</body>
+</html>

@@ -68,7 +68,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:22px 0;color:var
 <section class="hero" style="padding-top:12px">
 <h1>🍩 Torus: host a website as a Tor onion service from your PC or Android phone</h1>
 <p>Build a website and host it as a Tor onion service from your own Windows PC or Android phone. No server, no domain, no account.</p>
-<div class="facts"><span class="chip">Rust</span><span class="chip">Latest: v0.1.10</span><span class="chip">Updated 2026-11-10</span></div>
+<div class="facts"><span class="chip">Rust</span><span class="chip">Apache-2.0</span><span class="chip">Latest: v0.1.10</span><span class="chip">Updated 2026-11-21</span></div>
 <div class="btns"><a class="btn primary" href="https://github.com/anti-ghostsec/Torus">View source on GitHub</a><a class="btn" href="https://github.com/anti-ghostsec/Torus/releases/latest">Download</a></div>
 </section>
 <article class="readme">
@@ -120,6 +120,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:22px 0;color:var
 <li>Torus hasn't been audited by an independent security firm. Don't rely on it alone if being identified could put you in danger.</li>
 <li>On Android systems without Landlock, a site's files can't be confined. The editor tells you when this happens.</li>
 <li>Your device has to stay on and online for your sites to be reachable.</li>
+<li>Hosting from home can be traced by timing. Someone who can watch your internet connection, or who already suspects you, can compare when your site goes offline or gets busy with when your connection does. Torus turns on Tor's defences against locating a service (vanguards), which make this harder, not impossible; power cuts and restarts that take the site down with your connection are the usual giveaway.</li>
 </ul>
 <div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Layout</h2><a id="layout" class="anchor" aria-label="Permalink: Layout" href="#layout"></a></div>
 <markdown-accessiblity-table><table>

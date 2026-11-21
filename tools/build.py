@@ -20,7 +20,7 @@ SITE_NAME = "anti-ghostsec"
 TAGLINE = "Private, open-source software for people who'd rather not be watched"
 HOME_DESC = ("Open-source privacy software, mostly in Rust: FerroOS (a hardened Linux with a "
              "Windows 95 desktop), a private web browser, Matrix client, text editor, PDF app, "
-             "video editor, encrypted Android vault and Tor tools. No telemetry.")
+             "video editor, 2FA app, private Android builds, an encrypted Android VM, a Matrix homeserver and Tor tools. No telemetry.")
 # Optional: paste the content="..." value of Google's or Bing's verification meta tag here.
 GOOGLE_VERIFY = ""
 BING_VERIFY = ""
@@ -45,15 +45,30 @@ PROJECTS = [
     ("flicker", "Flicker", "🎬", "apps",
      "Flicker: light, private video editor in Rust with a Windows 95 look",
      "video editor rust, lightweight video editor linux, remove video metadata, encrypted video projects"),
-    ("enclave", "Enclave", "🗄️", "apps",
+    ("pawkey", "PawKey", "🔑", "apps",
+     "PawKey: two-factor codes in an encrypted vault, with sync",
+     "2fa app, totp authenticator, encrypted authenticator, authenticator linux windows android"),
+    ("retrorabbit", "retrorabbit", "📺", "apps",
+     "RetroRabbit: your own cable TV from the Internet Archive and your videos",
+     "internet archive tv, retro tv channels, mpv tv app, android tv, windows 95 look"),
+    ("enclave", "Enclave", "🗄️", "android",
      "Enclave: encrypted file vault for Android with no internet permission",
      "android encrypted vault, file locker android, duress password, decoy vault, no internet permission"),
+    ("anonpheneos", "AnonpheneOS", "📱", "android",
+     "AnonpheneOS: private, light Android on GrapheneOS with a hidden Secure Folder",
+     "grapheneos fork, private android rom, hidden secure folder, no logs android"),
+    ("purrdroid", "PurrDroid", "🐾", "android",
+     "PurrDroid: Android in an encrypted virtual machine for Linux",
+     "android vm linux, encrypted android emulator, hidden android, qemu android, tor"),
     ("sentinel-protocol", "The-Sentinel-Protocol", "🛡️", "networks",
      "The Sentinel Protocol: social network and messenger over Tor, no phone number",
      "tor messenger, anonymous social network, decentralized messenger, no phone number messenger"),
     ("torus", "Torus", "🍩", "networks",
      "Torus: host a website as a Tor onion service from your PC or Android phone",
      "host onion site, tor hidden service windows, onion website android, self host tor"),
+    ("anoncat", "anoncat", "🐈", "networks",
+     "anoncat: a privacy-focused Matrix homeserver",
+     "matrix homeserver, private matrix server, tuwunel fork, self host matrix"),
     ("anoncode", "AnonCode", "🤖", "tools",
      "AnonCode: private AI coding agent with an encrypted project vault",
      "private ai coding agent, opencode, encrypted vault, local ai coding assistant"),
@@ -66,13 +81,11 @@ PROJECTS = [
     ("vidgrab", "vidgrab", "⬇️", "tools",
      "vidgrab: LibreWolf and Firefox add-on to download videos with yt-dlp",
      "firefox video downloader, librewolf addon, yt-dlp extension, youtube downloader addon"),
-    ("cutframe", "CutFrame", "✂️", "tools",
-     "CutFrame: cross-platform Rust video tool for subtitles and editing",
-     "embed subtitles video, burn subtitles, rust video tool, windows linux android"),
 ]
 GROUPS = [
     ("flagship", "Flagship"),
     ("apps", "Apps"),
+    ("android", "Android, privately"),
     ("networks", "Networks without a company in the middle"),
     ("tools", "Tools"),
 ]
@@ -267,7 +280,13 @@ def main():
                "author": {"@id": SITE + "/#author"}, "sameAs": [repo_url]}
         if slug == "enclave":
             app["operatingSystem"] = "Android"
-        elif slug in ("whisker", "cutframe"):
+        elif slug in ("enclave", "anonpheneos"):
+            app["operatingSystem"] = "Android"
+        elif slug == "pawkey":
+            app["operatingSystem"] = "Linux, Windows, macOS, Android"
+        elif slug == "retrorabbit":
+            app["operatingSystem"] = "Linux, Windows, macOS, Android TV"
+        elif slug == "whisker":
             app["operatingSystem"] = "Linux, Windows, Android"
         elif slug == "torus":
             app["operatingSystem"] = "Windows, Android"

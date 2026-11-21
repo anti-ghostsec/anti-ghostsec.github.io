@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>anoncat: a privacy-focused Matrix homeserver</title>
+<meta name="description" content="anoncat: a privacy-focused Matrix homeserver (tuwunel fork)">
+<meta name="keywords" content="matrix homeserver, private matrix server, tuwunel fork, self host matrix">
+<meta name="author" content="anti-ghostsec">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://anti-ghostsec.github.io/anoncat/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="anti-ghostsec">
+<meta property="og:title" content="anoncat: a privacy-focused Matrix homeserver">
+<meta property="og:description" content="anoncat: a privacy-focused Matrix homeserver (tuwunel fork)">
+<meta property="og:url" content="https://anti-ghostsec.github.io/anoncat/">
+<meta property="og:image" content="https://raw.githubusercontent.com/anti-ghostsec/FerroOS/ferro-os/docs/screenshots/heavy-desktop.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="anoncat: a privacy-focused Matrix homeserver">
+<meta name="twitter:description" content="anoncat: a privacy-focused Matrix homeserver (tuwunel fork)">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/anti-ghostsec/FerroOS/ferro-os/docs/screenshots/heavy-desktop.png">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "anoncat", "description": "anoncat: a privacy-focused Matrix homeserver (tuwunel fork)", "url": "https://anti-ghostsec.github.io/anoncat/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Linux", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@id": "https://anti-ghostsec.github.io/#author"}, "sameAs": ["https://github.com/anti-ghostsec/anoncat"], "@id": "https://anti-ghostsec.github.io/anoncat/#app"}, {"@type": "SoftwareSourceCode", "name": "anoncat", "codeRepository": "https://github.com/anti-ghostsec/anoncat", "programmingLanguage": "Rust", "author": {"@id": "https://anti-ghostsec.github.io/#author"}, "targetProduct": {"@id": "https://anti-ghostsec.github.io/anoncat/#app"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://anti-ghostsec.github.io/"}, {"@type": "ListItem", "position": 2, "name": "anoncat", "item": "https://anti-ghostsec.github.io/anoncat/"}]}, {"@type": "Person", "@id": "https://anti-ghostsec.github.io/#author", "name": "anti-ghostsec", "url": "https://anti-ghostsec.github.io/", "sameAs": ["https://github.com/anti-ghostsec"]}]}</script>
+<style>
+:root{--bg:#fbfbf8;--fg:#1d1f21;--muted:#5d6166;--card:#fff;--line:#e3e3dc;--accent:#007a7a;--accent-ink:#fff;--code:#f1f1ec}
+@media (prefers-color-scheme:dark){:root{--bg:#121416;--fg:#e8e8e3;--muted:#9ea3a8;--card:#1a1d20;--line:#2b2f33;--accent:#3cbcbc;--accent-ink:#071414;--code:#202428}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}img{max-width:100%;height:auto}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--fg);text-decoration:none;letter-spacing:.2px}
+nav a{margin-left:14px;color:var(--muted);text-decoration:none}nav a:hover{color:var(--accent)}
+.hero{padding:48px 0 24px}.hero h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:0 0 12px}
+.hero p{color:var(--muted);font-size:18px;max-width:680px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;color:var(--muted)}
+h2.group{margin:40px 0 14px;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--fg)}
+.card:hover{border-color:var(--accent)}.card h3{margin:0;font-size:17px}.card p{margin:0;color:var(--muted);font-size:15px}
+.card .meta{font-size:13px;color:var(--muted);margin-top:auto;padding-top:6px}
+.flag{display:grid;grid-template-columns:1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:var(--fg)}
+@media(min-width:760px){.flag{grid-template-columns:1.3fr 1fr;align-items:center}}
+.flag img{border-radius:8px;border:1px solid var(--line)}.flag h3{margin:0 0 6px;font-size:22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.btn{display:inline-block;padding:9px 16px;border-radius:8px;border:1px solid var(--accent);text-decoration:none;font-weight:600}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.crumbs{font-size:14px;color:var(--muted);padding-top:20px}.crumbs a{color:var(--muted)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+article.readme{border-top:1px solid var(--line);margin-top:24px;padding-top:8px;overflow-wrap:anywhere}
+article.readme table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}
+article.readme th,article.readme td{border:1px solid var(--line);padding:6px 10px;vertical-align:top}
+article.readme pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto}
+article.readme code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em}article.readme pre code{padding:0;background:none}
+article.readme blockquote{margin:0;padding:4px 16px;border-left:3px solid var(--line);color:var(--muted)}
+article.readme .markdown-heading{position:relative}article.readme a.anchor{display:none}
+.principles li{margin:6px 0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:22px 0;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">anti-ghostsec</a>
+<nav><a href="/#projects">Projects</a><a href="https://github.com/anti-ghostsec">GitHub</a></nav></div></header>
+<main class="wrap">
+<p class="crumbs"><a href="/">Home</a> › anoncat</p>
+<section class="hero" style="padding-top:12px">
+<h1>🐈 anoncat: a privacy-focused Matrix homeserver</h1>
+<p>anoncat: a privacy-focused Matrix homeserver (tuwunel fork)</p>
+<div class="facts"><span class="chip">Rust</span><span class="chip">Apache-2.0</span><span class="chip">Updated 2026-11-21</span></div>
+<div class="btns"><a class="btn primary" href="https://github.com/anti-ghostsec/anoncat">View source on GitHub</a></div>
+</section>
+<article class="readme">
+<div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text">
+
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">A small, privacy-minded Matrix homeserver</h2><a id="a-small-privacy-minded-matrix-homeserver" class="anchor" aria-label="Permalink: A small, privacy-minded Matrix homeserver" href="#a-small-privacy-minded-matrix-homeserver"></a></div>
+
+
+<p dir="auto">anoncat is the <a href="https://matrix.org/" rel="nofollow">Matrix</a> homeserver behind <code>anoncat.gleeze.com</code>. It works with
+any Matrix app (Element, FluffyChat, Whisker and others) and talks to the rest of the Matrix
+network like any other server.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Where it comes from</h3><a id="where-it-comes-from" class="anchor" aria-label="Permalink: Where it comes from" href="#where-it-comes-from"></a></div>
+<p dir="auto">anoncat started from a copy of the source code of <a href="https://github.com/matrix-construct/tuwunel">Tuwunel</a>,
+an open-source Matrix homeserver written in Rust, released under the Apache 2.0 licence. We took a
+copy of their code as our starting point rather than forking their repository, because anoncat is
+heading its own way: it is run for one community, with different priorities, and we didn't want to
+present it as part of their project or send them changes they never asked for.</p>
+<p dir="auto">All the credit for the homeserver underneath (federation, the database, the Matrix protocol
+work) belongs to the Tuwunel developers and to conduwuit and Conduit before them. Everything listed
+under "What anoncat adds" is our own work, and any problem in it is ours, not theirs. <strong>Please don't
+take questions or bug reports about anoncat to the Tuwunel developers.</strong></p>
+<p dir="auto">The licence and copyright notices of the original code are kept in <a href="https://github.com/anti-ghostsec/anoncat/blob/anoncat/LICENSE">LICENSE</a>. Files we
+changed are recorded in this repository's history.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">What anoncat adds</h3><a id="what-anoncat-adds" class="anchor" aria-label="Permalink: What anoncat adds" href="#what-anoncat-adds"></a></div>
+<p dir="auto"><strong>Privacy</strong></p>
+<ul dir="auto">
+<li>Client IP addresses are never stored, and are kept out of logs. Logs live in memory only.</li>
+<li>The server's software version and user count are not published.</li>
+<li>Location and camera details are removed from uploaded JPEG, PNG and WebP pictures. Other picture
+formats are not cleaned yet.</li>
+<li>Uploaded videos (MP4, MOV, WebM, MKV, AVI and others) lose their location, camera, dates, titles,
+chapters and GPS tracks; the picture and sound are copied untouched. If a video can't be cleaned,
+the upload stops with a warning that it may still carry those details; sending the same video
+again within 10 minutes sends it as it is. Videos over the video size limit (128 MiB by default) are too big to clean and are
+stored as they are, metadata included.</li>
+<li>Messages are deleted after 30 days, and messages with a picture, video or file after 90.
+Encrypted messages can't be told apart, so they go after 30.</li>
+<li>Presence (who is online) is off.</li>
+<li>Push notifications carry only the event and room IDs and the unread count, whatever the app asks
+for. The push service and the phone vendor never see the message, who sent it, or the room's name.</li>
+<li>New invite-only rooms and direct chats are end-to-end encrypted by default.</li>
+<li>Other servers can't look up the profiles (display names, avatars) of people here.</li>
+<li>All data (database, media, keys, logs) lives in an encrypted container that is locked after
+every restart and needs a passphrase to open.</li>
+</ul>
+<p dir="auto"><strong>Running the server</strong></p>
+<ul dir="auto">
+<li>An admin panel, reachable only from the server machine itself: users, rooms, reports, media,
+cleanup, backups, plugins and logs. Admins can send a message to everyone from it; each person
+gets it in their own notices room, which stays on this server.</li>
+<li>An optional onion address for apps and the web pages, set up with <code>ops/install/anoncat-onion</code>.
+Tor only connects outwards, so nothing is forwarded or published for it. Other servers still
+use the normal address.</li>
+<li>Sign-up from a web page with a captcha drawn by the server itself (no third-party captcha
+service), limited to a number of accounts an hour. Matrix apps signing up directly still need a
+registration token.</li>
+<li>Daily online database backups inside the encrypted container.</li>
+<li>Plugins that run in a WebAssembly sandbox, with each capability approved by an admin.</li>
+<li>Live updates that keep the listening socket open.</li>
+<li>Scripts for running the server from a home machine behind a VPN with a forwarded port
+(<code>ops/</code>).</li>
+</ul>
+<p dir="auto"><strong>Moderation</strong></p>
+<ul dir="auto">
+<li>
+<p dir="auto">Admins can block users, servers and rooms for the whole server. Blocked media is replaced with a
+stand-in picture.</p>
+</li>
+<li>
+<p dir="auto">Optional AI moderation, off unless an admin turns it on. When it is on, content is sent to a
+third-party, no-retention AI service to be checked. Matrix user IDs, room IDs,
+aliases and event IDs in it are swapped for placeholders first, and no server's name is sent,
+but the content itself has to be sent as it is, so the service can read it. What can be sent:</p>
+<ul dir="auto">
+<li>the text of messages, and pictures and video frames, in rooms that aren't end-to-end
+encrypted;</li>
+<li>pictures and videos uploaded here, and ones fetched from other servers when someone here opens
+them, wherever they were posted (end-to-end encrypted files can't be read, so they aren't);</li>
+<li>a room's name, topic, join rules, the words of its address (<code>#name</code>, without the server),
+and how many servers its members are on, when someone here joins it or they change,
+encrypted rooms included, since those aren't encrypted; and its latest messages when the room
+isn't encrypted;</li>
+<li>what people report with their app's Report button, and the reason they give;</li>
+<li>the admin's notes on judging, and the reported case a note was written about;</li>
+<li>for the admin panel's assistant, the admin's questions, a summary of the server's state, and
+the output of the commands it runs.</li>
+</ul>
+<p dir="auto">End-to-end encrypted messages can't be read by the server, so they are never sent.</p>
+</li>
+</ul>
+<p dir="auto"><strong>Speed</strong></p>
+<ul dir="auto">
+<li>The database cache is warmed at start-up, compaction output can be cached, and joined rooms load
+in parallel during sync.</li>
+<li><code>ops/bench</code> holds a repeatable benchmark used to choose the settings in <code>ops/config/anoncat.toml</code>.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Using it</h3><a id="using-it" class="anchor" aria-label="Permalink: Using it" href="#using-it"></a></div>
+<p dir="auto">Sign up at <a href="https://anoncat.gleeze.com/register" rel="nofollow">https://anoncat.gleeze.com/register</a>, or in any Matrix app by entering
+<code>anoncat.gleeze.com</code> as the server. Read the rules and privacy page first:
+<a href="https://anoncat.gleeze.com/rules" rel="nofollow">https://anoncat.gleeze.com/rules</a>.</p>
+<p dir="auto">End-to-end encryption protects what you say from the server, its admins and anyone who gets hold
+of the machine. Turn it on for every room and direct message where it matters.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Running your own</h3><a id="running-your-own" class="anchor" aria-label="Permalink: Running your own" href="#running-your-own"></a></div>
+<p dir="auto">anoncat is built and run the way Tuwunel is, so most of the <a href="https://matrix-construct.github.io/tuwunel/" rel="nofollow">Tuwunel
+documentation</a> still applies to the server itself.
+Start from <code>tuwunel-example.toml</code> for the full list of settings, and from <code>ops/config/anoncat.toml</code>
+for the settings anoncat uses. <code>ops/install/anoncat-install</code> sets up the encrypted container, the
+systemd units and the configuration.</p>
+<p dir="auto">The packaging folders (<code>debian/</code>, <code>rpm/</code>, <code>arch/</code>, <code>nix/</code>, <code>docker/</code>, <code>quadlet/</code>) are still
+Tuwunel's and have not been adapted for anoncat.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Reporting a problem</h3><a id="reporting-a-problem" class="anchor" aria-label="Permalink: Reporting a problem" href="#reporting-a-problem"></a></div>
+<p dir="auto">For security problems, use <strong>Report a vulnerability</strong> on this repository's Security tab, so the
+report stays private. For anything else, open an issue here. See <a href="https://github.com/anti-ghostsec/anoncat/blob/anoncat/SECURITY.md">SECURITY.md</a>.</p>
+
+
+
+</article></div>
+</article>
+<p><a href="https://github.com/anti-ghostsec/anoncat">anoncat on GitHub</a> · <a href="/#projects">More projects</a></p>
+</main>
+<footer><div class="wrap">Open source, no telemetry. Source code on <a href="https://github.com/anti-ghostsec">GitHub</a>.</div></footer>
+</body>
+</html>
