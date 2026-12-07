@@ -14,14 +14,14 @@
 <meta property="og:title" content="Whisker: privacy-focused Matrix client in Rust with multiple accounts">
 <meta property="og:description" content="Privacy-focused Matrix client in Rust: many accounts at once, AI agent accounts, encrypted vaults. Linux, Windows, Android.">
 <meta property="og:url" content="https://anti-ghostsec.github.io/whisker/">
-<meta property="og:image" content="https://raw.githubusercontent.com/anti-ghostsec/FerroOS/ferro-os/docs/screenshots/heavy-desktop.png">
+<meta property="og:image" content="https://raw.githubusercontent.com/anti-ghostsec/whisker/main/docs/screenshots/chat.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Whisker: privacy-focused Matrix client in Rust with multiple accounts">
 <meta name="twitter:description" content="Privacy-focused Matrix client in Rust: many accounts at once, AI agent accounts, encrypted vaults. Linux, Windows, Android.">
-<meta name="twitter:image" content="https://raw.githubusercontent.com/anti-ghostsec/FerroOS/ferro-os/docs/screenshots/heavy-desktop.png">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/anti-ghostsec/whisker/main/docs/screenshots/chat.png">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Whisker", "description": "Privacy-focused Matrix client in Rust: many accounts at once, AI agent accounts, encrypted vaults. Linux, Windows, Android.", "url": "https://anti-ghostsec.github.io/whisker/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Linux, Windows, Android", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@id": "https://anti-ghostsec.github.io/#author"}, "sameAs": ["https://github.com/anti-ghostsec/whisker"], "softwareVersion": "v0.41.84", "downloadUrl": "https://github.com/anti-ghostsec/whisker/releases/latest", "@id": "https://anti-ghostsec.github.io/whisker/#app"}, {"@type": "SoftwareSourceCode", "name": "whisker", "codeRepository": "https://github.com/anti-ghostsec/whisker", "programmingLanguage": "Rust", "author": {"@id": "https://anti-ghostsec.github.io/#author"}, "targetProduct": {"@id": "https://anti-ghostsec.github.io/whisker/#app"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://anti-ghostsec.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Whisker", "item": "https://anti-ghostsec.github.io/whisker/"}]}, {"@type": "Person", "@id": "https://anti-ghostsec.github.io/#author", "name": "anti-ghostsec", "url": "https://anti-ghostsec.github.io/", "sameAs": ["https://github.com/anti-ghostsec"]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Whisker", "description": "Privacy-focused Matrix client in Rust: many accounts at once, AI agent accounts, encrypted vaults. Linux, Windows, Android.", "url": "https://anti-ghostsec.github.io/whisker/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Linux, Windows, Android", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@id": "https://anti-ghostsec.github.io/#author"}, "sameAs": ["https://github.com/anti-ghostsec/whisker"], "screenshot": "https://raw.githubusercontent.com/anti-ghostsec/whisker/main/docs/screenshots/chat.png", "softwareVersion": "v0.41.85", "downloadUrl": "https://github.com/anti-ghostsec/whisker/releases/latest", "@id": "https://anti-ghostsec.github.io/whisker/#app"}, {"@type": "SoftwareSourceCode", "name": "whisker", "codeRepository": "https://github.com/anti-ghostsec/whisker", "programmingLanguage": "Rust", "author": {"@id": "https://anti-ghostsec.github.io/#author"}, "targetProduct": {"@id": "https://anti-ghostsec.github.io/whisker/#app"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://anti-ghostsec.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Whisker", "item": "https://anti-ghostsec.github.io/whisker/"}]}, {"@type": "Person", "@id": "https://anti-ghostsec.github.io/#author", "name": "anti-ghostsec", "url": "https://anti-ghostsec.github.io/", "sameAs": ["https://github.com/anti-ghostsec"]}]}</script>
 <style>
 :root{--bg:#fbfbf8;--fg:#1d1f21;--muted:#5d6166;--card:#fff;--line:#e3e3dc;--accent:#007a7a;--accent-ink:#fff;--code:#f1f1ec}
 @media (prefers-color-scheme:dark){:root{--bg:#121416;--fg:#e8e8e3;--muted:#9ea3a8;--card:#1a1d20;--line:#2b2f33;--accent:#3cbcbc;--accent-ink:#071414;--code:#202428}}
@@ -68,7 +68,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:22px 0;color:var
 <section class="hero" style="padding-top:12px">
 <h1>💬 Whisker: privacy-focused Matrix client in Rust with multiple accounts</h1>
 <p>Privacy-focused Matrix client in Rust: many accounts at once, AI agent accounts, encrypted vaults. Linux, Windows, Android.</p>
-<div class="facts"><span class="chip">Rust</span><span class="chip">GPL-3.0</span><span class="chip">Latest: v0.41.84</span><span class="chip">Updated 2026-12-07</span></div>
+<div class="facts"><span class="chip">Rust</span><span class="chip">GPL-3.0</span><span class="chip">Latest: v0.41.85</span><span class="chip">Updated 2026-12-07</span></div>
 <div class="btns"><a class="btn primary" href="https://github.com/anti-ghostsec/whisker">View source on GitHub</a><a class="btn" href="https://github.com/anti-ghostsec/whisker/releases/latest">Download</a></div>
 </section>
 <article class="readme">
@@ -76,6 +76,15 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:22px 0;color:var
 <p dir="auto"><a href="https://github.com/anti-ghostsec/whisker/actions/workflows/build.yml"><img loading="lazy" decoding="async" src="https://github.com/anti-ghostsec/whisker/actions/workflows/build.yml/badge.svg?branch=main" alt="Build" style="max-width: 100%;"></a></p>
 <p dir="auto">A Matrix chat app for Linux, Windows and Android, written in Rust.</p>
 <p dir="auto">Whisker keeps all your accounts signed in at once, on any server, inside an encrypted vault. Alt accounts can sit in a hidden vault that only opens with its own passphrase.</p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/anti-ghostsec/whisker/blob/main/docs/screenshots/chat.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/anti-ghostsec/whisker/main/docs/screenshots/chat.png" alt="A group chat in Whisker" style="max-width: 100%;"></a></p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th><a target="_blank" rel="noopener noreferrer" href="https://github.com/anti-ghostsec/whisker/blob/main/docs/screenshots/unlock.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/anti-ghostsec/whisker/main/docs/screenshots/unlock.png" alt="Creating a vault" style="max-width: 100%;"></a></th>
+<th><a target="_blank" rel="noopener noreferrer" href="https://github.com/anti-ghostsec/whisker/blob/main/docs/screenshots/settings.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/anti-ghostsec/whisker/main/docs/screenshots/settings.png" alt="Settings" style="max-width: 100%;"></a></th>
+</tr>
+</thead>
+</table></markdown-accessiblity-table>
 <div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Download</h2><a id="download" class="anchor" aria-label="Permalink: Download" href="#download"></a></div>
 <p dir="auto">Get the latest build from <a href="https://github.com/anti-ghostsec/whisker/releases/latest">Releases</a>: <code>whisker-windows-x86_64-setup.exe</code>, <code>whisker-linux-x86_64.tar.gz</code> or <code>whisker.apk</code>. Whisker updates itself after that, and only installs files signed with its own key.</p>
 <div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">What it does</h2><a id="what-it-does" class="anchor" aria-label="Permalink: What it does" href="#what-it-does"></a></div>
