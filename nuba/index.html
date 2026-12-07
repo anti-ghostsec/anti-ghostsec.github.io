@@ -68,162 +68,32 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:22px 0;color:var
 <section class="hero" style="padding-top:12px">
 <h1>🌙 Nuba: fast, privacy-friendly anime tracker with no email and no JavaScript</h1>
 <p>A fast, privacy-friendly anime tracker and discovery site with its own accounts (no email), instant search, and no JavaScript needed.</p>
-<div class="facts"><span class="chip">TypeScript</span><span class="chip">MIT</span><span class="chip">Updated 2026-11-11</span></div>
+<div class="facts"><span class="chip">TypeScript</span><span class="chip">MIT</span><span class="chip">Updated 2026-12-07</span></div>
 <div class="btns"><a class="btn primary" href="https://github.com/anti-ghostsec/nuba">View source on GitHub</a></div>
 </section>
 <article class="readme">
 <div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text">
-<p dir="auto">A fast, privacy-friendly tracker and discovery site. It ships configured for anime,
-with data from <a href="https://anilist.co" rel="nofollow">AniList</a>, but the data source and wording are
-swappable: the same app can track books, games, or anything else with a catalog.
-Named after <em>nubatama</em>, an old poetic word for black.</p>
-<p dir="auto">Nuba does not host, embed or link to unofficial content. The "Where to watch"
-section only shows official services listed by the catalog.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Features</h2><a id="features" class="anchor" aria-label="Permalink: Features" href="#features"></a></div>
+<p dir="auto">A fast, private tracker and discovery site, set up for anime with data from <a href="https://anilist.co" rel="nofollow">AniList</a>. The data source and wording can be swapped, so the same app can track books, games or anything with a catalog. The name comes from <em>nubatama</em>, an old poetic word for black.</p>
+<p dir="auto">Nuba doesn't host, embed or link to unofficial copies. "Where to watch" only lists official services.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">What it does</h2><a id="what-it-does" class="anchor" aria-label="Permalink: What it does" href="#what-it-does"></a></div>
 <ul dir="auto">
-<li>Home page with a hero carousel, shelves, a top-ranked list and a release schedule
-in the viewer's timezone (whatever the catalog provides)</li>
-<li>Typo-tolerant search ("narto" finds Naruto) with filters for format, year, season,
-status, tags, studio, genre and sort, served from a local title index so it is instant and doesn't
-use the catalog's rate limit</li>
-<li>Browsing and detail pages with outbound links and recommendations</li>
-<li>Optional adult titles: a signed-in, self-declared 18+ setting, off by default</li>
-<li>Settings with account tools (rename, change password, sign out other devices,
-export or clear your list, delete your account) and per-device display options</li>
-<li><strong>Nuba's own accounts and lists</strong>: username and password only, no email, nothing
-linked to a third-party account. Continue Watching row, status badges on cards,
-one-click progress, and a list editor on every title</li>
-<li>Dark/light mode, 8 accent presets or any custom color, title language, reduce-motion</li>
-<li>Works with JavaScript disabled (Tor Browser "Safest"): server-rendered pages,
-CSS-only menu and tabs, and plain forms for sign-in, settings and lists</li>
-<li>Catalog data and images go through the server, with caching, so visitors' browsers
-never contact third parties</li>
+<li>A home page with shelves, a top list and a release schedule in your own time zone</li>
+<li>Instant, typo-tolerant search ("narto" finds Naruto) with filters, from a local index</li>
+<li>Its own accounts with just a username and password, no email, and your own lists</li>
+<li>Dark and light mode, accent colours and title language</li>
+<li>Works with JavaScript off, so Tor Browser's Safest mode is fine</li>
+<li>Visitors' browsers only ever talk to your server: no outside scripts, fonts, images or analytics</li>
 </ul>
 <div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Run it</h2><a id="run-it" class="anchor" aria-label="Permalink: Run it" href="#run-it"></a></div>
-<p dir="auto">Requires Node.js 20.19+.</p>
+<p dir="auto">Needs Node.js 20.19+.</p>
 <div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="npm install
 npm run dev        # http://localhost:5173"><pre>npm install
 npm run dev        <span class="pl-c"><span class="pl-c">#</span> http://localhost:5173</span></pre></div>
-<p dir="auto">Production:</p>
-<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="cp .env.example .env   # then edit it: at least ORIGIN
-npm run build
-npm start              # reads .env"><pre>cp .env.example .env   <span class="pl-c"><span class="pl-c">#</span> then edit it: at least ORIGIN</span>
-npm run build
-npm start              <span class="pl-c"><span class="pl-c">#</span> reads .env</span></pre></div>
-<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Admins</h3><a id="admins" class="anchor" aria-label="Permalink: Admins" href="#admins"></a></div>
-<p dir="auto">Register an account on the site, then make it an admin on the server:</p>
-<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="npm run admin -- &lt;username&gt;            # grant
-npm run admin -- &lt;username&gt; --remove   # revoke
-npm run admin -- --list                # show admins"><pre>npm run admin -- <span class="pl-k">&lt;</span>username<span class="pl-k">&gt;</span>            <span class="pl-c"><span class="pl-c">#</span> grant</span>
-npm run admin -- <span class="pl-k">&lt;</span>username<span class="pl-k">&gt;</span> --remove   <span class="pl-c"><span class="pl-c">#</span> revoke</span>
-npm run admin -- --list                <span class="pl-c"><span class="pl-c">#</span> show admins</span></pre></div>
-<p dir="auto">Admins get an Admin page (account menu → Admin) with site stats, the catalog's
-sync status, and account tools: reset a forgotten password (there is no email, so
-the admin passes the new one on), grant or remove admin, delete an account. Admin
-rights can only be granted from the server, never through the website.</p>
-<p dir="auto">See <code>.env.example</code> for configuration. Accounts and lists are stored in
-<code>data/nuba.db</code> (SQLite); back up that file to back up your users.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">How it fits together</h2><a id="how-it-fits-together" class="anchor" aria-label="Permalink: How it fits together" href="#how-it-fits-together"></a></div>
-<markdown-accessiblity-table><table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>Where</th>
-<th>What to change to repurpose Nuba</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Data source</td>
-<td><code>src/lib/server/catalog/</code></td>
-<td>Add a folder that implements the <code>Catalog</code> interface in <code>catalog/types.ts</code>, register it in <code>catalog/index.ts</code>, set <code>NUBA_CATALOG</code></td>
-</tr>
-<tr>
-<td>Wording</td>
-<td><code>src/lib/site.ts</code></td>
-<td>Site name, search placeholder, unit name (episode → chapter), list status labels</td>
-</tr>
-<tr>
-<td>Data model</td>
-<td><code>src/lib/types.ts</code></td>
-<td>Generic <code>Item</code>, <code>ItemDetail</code>, <code>HomeFeed</code>, used by every page</td>
-</tr>
-<tr>
-<td>Search index</td>
-<td><code>src/lib/server/title-index.ts</code></td>
-<td>Generic. A catalog fills it with records (names, card, filter values); see <code>catalog/anilist/crawl.ts</code></td>
-</tr>
-<tr>
-<td>Accounts and lists</td>
-<td><code>src/lib/server/users.ts</code>, <code>library.ts</code></td>
-<td>Independent of the catalog. Each list entry stores a snapshot of its item, so lists keep working if the catalog changes or goes offline</td>
-</tr>
-</tbody>
-</table></markdown-accessiblity-table>
-<p dir="auto">Nothing outside <code>src/lib/server/catalog/</code> knows AniList exists. Syncing lists with
-AniList (or another service) can be added later as a separate, optional feature.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Hosting as a Tor onion service</h2><a id="hosting-as-a-tor-onion-service" class="anchor" aria-label="Permalink: Hosting as a Tor onion service" href="#hosting-as-a-tor-onion-service"></a></div>
-<ol dir="auto">
-<li>
-<p dir="auto">Point a hidden service at Nuba in <code>/etc/tor/torrc</code>, then restart Tor:</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="HiddenServiceDir /var/lib/tor/nuba/
-HiddenServicePort 80 127.0.0.1:3000"><pre class="notranslate"><code>HiddenServiceDir /var/lib/tor/nuba/
-HiddenServicePort 80 127.0.0.1:3000
-</code></pre></div>
-</li>
-<li>
-<p dir="auto">Your address is in <code>/var/lib/tor/nuba/hostname</code>. Put it in <code>.env</code>, with plain
-<code>http</code> (Tor already encrypts and authenticates the connection):</p>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="ORIGIN=http://youraddress.onion
-HOST=127.0.0.1
-PORT=3000"><pre class="notranslate"><code>ORIGIN=http://youraddress.onion
-HOST=127.0.0.1
-PORT=3000
-</code></pre></div>
-<p dir="auto"><strong>ORIGIN is required.</strong> Without it the server assumes <code>https://</code>, and every form
-(sign-in, lists, settings) is rejected as cross-site on a plain-http onion.</p>
-</li>
-<li>
-<p dir="auto"><code>npm run build &amp;&amp; npm start</code>. Keep <code>HOST=127.0.0.1</code> so the server is only
-reachable through Tor.</p>
-</li>
-</ol>
-<p dir="auto">Everything works in Tor Browser's "Safest" mode (JavaScript off): pages are
-rendered on the server, menus and tabs are CSS-only, and all actions are plain
-forms. Keep <code>NUBA_IMAGE_PROXY=true</code> so images come from your own server. Images
-are kept in <code>data/images/</code> after the first view.</p>
-<p dir="auto">While the site is private, set <code>NUBA_REGISTRATION=closed</code> once your own account
-exists. To mirror on clearnet too, set <code>NUBA_ONION_URL</code> there so Tor Browser offers
-the onion.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Privacy and security</h2><a id="privacy-and-security" class="anchor" aria-label="Permalink: Privacy and security" href="#privacy-and-security"></a></div>
-<ul dir="auto">
-<li>Visitors' browsers only ever talk to your server: no third-party scripts, fonts,
-images or analytics, enforced by a Content Security Policy.</li>
-<li>No email, no IP addresses stored or logged by Nuba, no tracking cookies. Two
-cookies: the session (random token, only its hash stored) and display preferences.</li>
-<li>Passwords are hashed with scrypt. Sign-in attempts are throttled per username and
-sign-ups site-wide (over Tor everyone shares one IP), with a bot trap on sign-up.</li>
-<li>Profiles are private unless their owner makes them public. Avatars are picked from
-catalog art: there are no uploads to moderate.</li>
-<li>Headers: no-referrer, no framing, nosniff, a strict permissions policy, and
-<code>no-store</code> caching for signed-in pages.</li>
-<li>The image proxy only fetches https images from the catalog's own hosts and never
-follows redirects.</li>
-</ul>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Notes</h2><a id="notes" class="anchor" aria-label="Permalink: Notes" href="#notes"></a></div>
-<ul dir="auto">
-<li>Passwords are hashed with scrypt; sessions are random tokens of which only a hash
-is stored. There is no email, so forgotten passwords cannot be reset.</li>
-<li>Repeated wrong passwords for one username are slowed down per username rather than
-per IP, because over Tor every visitor shares an IP.</li>
-<li>AniList rate-limits API clients (currently about 30 requests per minute). Nuba caches
-responses in memory and serves stale data while refreshing.</li>
-<li>On first start Nuba downloads AniList's title list (about 22,000 anime, ~50 requests,
-a few minutes) into <code>data/nuba.db</code>, then checks for changes every 30 minutes. It
-pauses whenever visitors need the rate limit. Until the first pass finishes, text
-searches go to AniList directly.</li>
-<li>Not affiliated with AniList.</li>
-</ul>
+<p dir="auto">For production, copy <code>.env.example</code> to <code>.env</code>, set at least <code>ORIGIN</code>, then <code>npm run build</code> and <code>npm start</code>. Accounts and lists are in <code>data/nuba.db</code>. Make yourself an admin with <code>npm run admin -- &lt;username&gt;</code>.</p>
+<p dir="auto"><a href="https://github.com/anti-ghostsec/nuba/blob/main/docs/DETAILS.md">docs/DETAILS.md</a> covers admins, hosting as an onion service, swapping the catalog, and security.</p>
+<p dir="auto">Not affiliated with AniList.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">License</h2><a id="license" class="anchor" aria-label="Permalink: License" href="#license"></a></div>
+<p dir="auto">MIT</p>
 </article></div>
 </article>
 <p><a href="https://github.com/anti-ghostsec/nuba">nuba on GitHub</a> · <a href="/#projects">More projects</a></p>

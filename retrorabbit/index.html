@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://raw.githubusercontent.com/anti-ghostsec/retrorabbit/main/docs/tv.png">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "RetroRabbit", "description": "Your own little cable TV: always-on channels from the Internet Archive and your own videos, with a Windows 95 look. Rust + mpv.", "url": "https://anti-ghostsec.github.io/retrorabbit/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Linux, Windows, macOS, Android TV", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@id": "https://anti-ghostsec.github.io/#author"}, "sameAs": ["https://github.com/anti-ghostsec/retrorabbit"], "screenshot": "https://raw.githubusercontent.com/anti-ghostsec/retrorabbit/main/docs/tv.png", "softwareVersion": "v0.1.0", "downloadUrl": "https://github.com/anti-ghostsec/retrorabbit/releases/latest", "@id": "https://anti-ghostsec.github.io/retrorabbit/#app"}, {"@type": "SoftwareSourceCode", "name": "retrorabbit", "codeRepository": "https://github.com/anti-ghostsec/retrorabbit", "programmingLanguage": "Rust", "author": {"@id": "https://anti-ghostsec.github.io/#author"}, "targetProduct": {"@id": "https://anti-ghostsec.github.io/retrorabbit/#app"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://anti-ghostsec.github.io/"}, {"@type": "ListItem", "position": 2, "name": "RetroRabbit", "item": "https://anti-ghostsec.github.io/retrorabbit/"}]}, {"@type": "Person", "@id": "https://anti-ghostsec.github.io/#author", "name": "anti-ghostsec", "url": "https://anti-ghostsec.github.io/", "sameAs": ["https://github.com/anti-ghostsec"]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "RetroRabbit", "description": "Your own little cable TV: always-on channels from the Internet Archive and your own videos, with a Windows 95 look. Rust + mpv.", "url": "https://anti-ghostsec.github.io/retrorabbit/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Linux, Windows, macOS, Android TV", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@id": "https://anti-ghostsec.github.io/#author"}, "sameAs": ["https://github.com/anti-ghostsec/retrorabbit"], "screenshot": "https://raw.githubusercontent.com/anti-ghostsec/retrorabbit/main/docs/tv.png", "softwareVersion": "v0.1.2", "downloadUrl": "https://github.com/anti-ghostsec/retrorabbit/releases/latest", "@id": "https://anti-ghostsec.github.io/retrorabbit/#app"}, {"@type": "SoftwareSourceCode", "name": "retrorabbit", "codeRepository": "https://github.com/anti-ghostsec/retrorabbit", "programmingLanguage": "Rust", "author": {"@id": "https://anti-ghostsec.github.io/#author"}, "targetProduct": {"@id": "https://anti-ghostsec.github.io/retrorabbit/#app"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://anti-ghostsec.github.io/"}, {"@type": "ListItem", "position": 2, "name": "RetroRabbit", "item": "https://anti-ghostsec.github.io/retrorabbit/"}]}, {"@type": "Person", "@id": "https://anti-ghostsec.github.io/#author", "name": "anti-ghostsec", "url": "https://anti-ghostsec.github.io/", "sameAs": ["https://github.com/anti-ghostsec"]}]}</script>
 <style>
 :root{--bg:#fbfbf8;--fg:#1d1f21;--muted:#5d6166;--card:#fff;--line:#e3e3dc;--accent:#007a7a;--accent-ink:#fff;--code:#f1f1ec}
 @media (prefers-color-scheme:dark){:root{--bg:#121416;--fg:#e8e8e3;--muted:#9ea3a8;--card:#1a1d20;--line:#2b2f33;--accent:#3cbcbc;--accent-ink:#071414;--code:#202428}}
@@ -68,222 +68,85 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:22px 0;color:var
 <section class="hero" style="padding-top:12px">
 <h1>📺 RetroRabbit: your own cable TV from the Internet Archive and your videos</h1>
 <p>Your own little cable TV: always-on channels from the Internet Archive and your own videos, with a Windows 95 look. Rust + mpv.</p>
-<div class="facts"><span class="chip">Rust</span><span class="chip">MIT</span><span class="chip">Latest: v0.1.0</span><span class="chip">Updated 2026-11-21</span></div>
+<div class="facts"><span class="chip">Rust</span><span class="chip">MIT</span><span class="chip">Latest: v0.1.2</span><span class="chip">Updated 2026-12-07</span></div>
 <div class="btns"><a class="btn primary" href="https://github.com/anti-ghostsec/retrorabbit">View source on GitHub</a><a class="btn" href="https://github.com/anti-ghostsec/retrorabbit/releases/latest">Download</a></div>
 </section>
 <article class="readme">
 <div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text">
-<p dir="auto"><strong>Your own little cable TV.</strong> RetroRabbit turns old public-domain films, cartoons,
-TV shows and your own videos into channels that are always on the air. You don't
-pick something to watch, you flip channels, and whatever is on is already halfway
-through, just like real TV.</p>
-<p dir="auto">It ships with 26 ready-to-watch channels streamed from the
-<a href="https://archive.org" rel="nofollow">Internet Archive</a>, so it's fun even with no media of your own.
-Everything has a Windows 95 look.</p>
-<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/anti-ghostsec/retrorabbit/blob/main/docs/tv.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/anti-ghostsec/retrorabbit/main/docs/tv.png" alt="Watching Toon Town" style="max-width: 100%;"></a></p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Features</h2><a id="features" class="anchor" aria-label="Permalink: Features" href="#features"></a></div>
+<p dir="auto">Your own little cable TV. RetroRabbit turns public-domain films, cartoons and old TV, plus your own videos, into channels that are always on. You flip channels instead of picking something, and whatever is on is already partway through.</p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/anti-ghostsec/retrorabbit/blob/main/docs/tv.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/anti-ghostsec/retrorabbit/main/docs/tv.png" alt="Watching a cartoon channel" style="max-width: 100%;"></a></p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">What it does</h2><a id="what-it-does" class="anchor" aria-label="Permalink: What it does" href="#what-it-does"></a></div>
 <ul dir="auto">
-<li><strong>Always on the air.</strong> Every channel has been "broadcasting" since 2000-01-01.
-What's on right now is worked out from the clock, so you join shows partway
-through, and flipping away and back finds the show further along.
-Nothing is stored, so the schedule is the same after a restart.</li>
-<li><strong>26 Internet Archive channels.</strong> Cartoons (classic, Saturday morning, 80s, 90s,
-web-era, claymation), classic TV from the 50s and 60s, film noir, silent films,
-westerns, mysteries, B-movie midnight movies, game shows, trailers, vintage
-commercials, educational films, <em>Computer Chronicles</em> and more. Streamed, never
-downloaded.</li>
-<li><strong>Your own media.</strong> Point it at your folders and it builds channels per folder
-and per genre. Tags come from the files themselves (ffprobe metadata like genre
-and date), folder names, and episode names like <code>Show.S02E05.mkv</code>.</li>
-<li><strong>Channels are rules, not playlists.</strong> A channel airs anything matching a
-folder, a tag (<code>genre = horror</code>, <code>decade = 1980s</code>), a show, an Internet Archive
-search, or what you've liked. Shuffle, or in order for episodes. Add <code>max:30</code> to
-an Internet Archive search to skip anything longer than 30 minutes.</li>
-<li><strong>TV guide.</strong> A scrolling program grid with zoom (30 min to 4 hours), paging
-through time, and click-to-tune.</li>
-<li><strong>Favorites.</strong> Star channels and surf favorites only, or press Like on anything
-that's airing and it shows up on channel 01, Favorites.</li>
-<li><strong>Like a real set.</strong> Static and hiss between channels, green channel numbers,
-color bars when there's no signal, number keys to type a channel, and a recall
-button.</li>
-<li><strong>Even Volume.</strong> Levels loudness between programs like a TV station does, so a
-loud ad and a quiet 1930s film sound about the same.</li>
+<li>26 channels streamed from the <a href="https://archive.org" rel="nofollow">Internet Archive</a>, so it works with no media of your own</li>
+<li>Channels from your own folders, by folder, genre, decade or show</li>
+<li>A scrolling TV guide, favourites and a "liked" channel</li>
+<li>Static between channels, colour bars and number keys, like a real set</li>
+<li>Even Volume, so a loud ad and a quiet 1930s film sound about the same</li>
+<li>A Windows 95 look</li>
 </ul>
-<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/anti-ghostsec/retrorabbit/blob/main/docs/liked.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/anti-ghostsec/retrorabbit/main/docs/liked.png" alt="Liking a cartoon" style="max-width: 100%;"></a></p>
-<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/anti-ghostsec/retrorabbit/blob/main/docs/guide.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/anti-ghostsec/retrorabbit/main/docs/guide.png" alt="The TV guide" style="max-width: 100%;"></a></p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Privacy: RAM only</h2><a id="privacy-ram-only" class="anchor" aria-label="Permalink: Privacy: RAM only" href="#privacy-ram-only"></a></div>
-<p dir="auto">RetroRabbit keeps everything in memory:</p>
-<ul dir="auto">
-<li>The library index, Internet Archive results and mpv's cache stay in RAM.</li>
-<li>mpv runs with no user config, no scripts, no resume files and no disk cache.</li>
-<li>The only thing ever written to disk is your channel lineup, and only when you
-press <strong>Save</strong> in the channel editor. It's encrypted with your passphrase
-(Argon2id + XChaCha20-Poly1305).</li>
-</ul>
-<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/anti-ghostsec/retrorabbit/blob/main/docs/static.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/anti-ghostsec/retrorabbit/main/docs/static.png" alt="Changing channels" style="max-width: 100%;"></a></p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Install</h2><a id="install" class="anchor" aria-label="Permalink: Install" href="#install"></a></div>
-<p dir="auto">RetroRabbit runs on Linux, Windows, macOS and Android TV. Downloads for each are
-on the <a href="https://github.com/anti-ghostsec/retrorabbit/releases">Releases</a> page.</p>
-<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Windows</h3><a id="windows" class="anchor" aria-label="Permalink: Windows" href="#windows"></a></div>
-<p dir="auto">Download <code>RetroRabbit-windows-x86_64.zip</code>, unzip it and run <code>retrorabbit.exe</code>.
-<code>mpv.exe</code>, <code>ffprobe.exe</code> and the Vulkan loader mpv needs are included (see
-<code>THIRD-PARTY.txt</code>). Your channel lineup, if you save one, goes in
-<code>%APPDATA%\retrorabbit</code>. If the picture stays on color bars with "mpv stopped
-unexpectedly", your graphics driver may not get along with mpv's default
-renderer: set <code>RETRORABBIT_MPV_ARGS=--vo=gpu</code> (any extra mpv options work).</p>
-<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">macOS</h3><a id="macos" class="anchor" aria-label="Permalink: macOS" href="#macos"></a></div>
-<p dir="auto">Download <code>RetroRabbit-macos-arm64.zip</code> (Apple silicon) or <code>-x86_64.zip</code> (Intel),
-unzip it and move RetroRabbit to Applications. libmpv and ffprobe are inside the
-app. It isn't notarized, so the first time, right-click it and choose <strong>Open</strong>.
-It needs macOS 15 (Sequoia) or newer.</p>
-<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Android TV</h3><a id="android-tv" class="anchor" aria-label="Permalink: Android TV" href="#android-tv"></a></div>
-<p dir="auto">Install <code>RetroRabbit-android-tv.apk</code> (for example with <code>adb install</code>, or a file
-manager on the TV). It shows up on the TV home screen. Allow access to videos
-and it makes channels from the TV's <code>Movies</code> and <code>Download</code> folders too.</p>
-<p dir="auto">The APK is signed with RetroRabbit's release key, whose certificate SHA-256 is
-in <code>android/release-cert.sha256</code>. Earlier builds were signed with a debug key:
-if you have one of those, uninstall it once before installing a new one.</p>
+<p dir="auto">Everything stays in memory. The only file it ever writes is your channel lineup, encrypted with your passphrase, and only when you press Save.</p>
 <markdown-accessiblity-table><table>
 <thead>
 <tr>
-<th>Remote button</th>
-<th>Does</th>
+<th></th>
+<th></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Up / Down, Channel + / −</td>
-<td>Change channel</td>
-</tr>
-<tr>
-<td>0–9</td>
-<td>Type a channel number</td>
-</tr>
-<tr>
-<td>Back</td>
-<td>Last channel (or close the guide / channel editor / toolbar)</td>
-</tr>
-<tr>
-<td>OK</td>
-<td>Show the toolbar (then arrows and OK work its buttons)</td>
-</tr>
-<tr>
-<td>Menu (or Guide, on TVs that pass it to apps)</td>
-<td>TV guide</td>
-</tr>
-<tr>
-<td>Info</td>
-<td>What's on</td>
-</tr>
-<tr>
-<td>Red / Green / Yellow / Blue</td>
-<td>Like / favorite channel / favorites only / channel editor</td>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/anti-ghostsec/retrorabbit/blob/main/docs/guide.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/anti-ghostsec/retrorabbit/main/docs/guide.png" alt="The TV guide" style="max-width: 100%;"></a></td>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/anti-ghostsec/retrorabbit/blob/main/docs/static.png"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/anti-ghostsec/retrorabbit/main/docs/static.png" alt="Changing channels" style="max-width: 100%;"></a></td>
 </tr>
 </tbody>
 </table></markdown-accessiblity-table>
-<p dir="auto">In the channel editor, choosing a text box brings up the TV's keyboard.</p>
-<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Linux</h3><a id="linux" class="anchor" aria-label="Permalink: Linux" href="#linux"></a></div>
-<p dir="auto">You need:</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Install</h2><a id="install" class="anchor" aria-label="Permalink: Install" href="#install"></a></div>
+<p dir="auto">Downloads for Linux, Windows, macOS and Android TV are on the <a href="https://github.com/anti-ghostsec/retrorabbit/releases">Releases</a> page.</p>
 <ul dir="auto">
-<li>Rust (stable)</li>
-<li><code>mpv</code> and <code>ffprobe</code> (from ffmpeg)</li>
-<li>An X11 session (or XWayland)</li>
+<li><strong>Windows:</strong> unzip and run <code>retrorabbit.exe</code>. mpv and ffprobe come with it.</li>
+<li><strong>macOS 15+:</strong> unzip and move it to Applications. The first time, right-click it and choose Open.</li>
+<li><strong>Android TV and phones:</strong> install <code>RetroRabbit-android-tv.apk</code>. Up and down change channel, Menu opens the guide.</li>
+<li><strong>Linux:</strong> build it.</li>
 </ul>
-<p dir="auto">On Debian or Ubuntu:</p>
-<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="sudo apt install mpv ffmpeg"><pre>sudo apt install mpv ffmpeg</pre></div>
-<p dir="auto">Then:</p>
-<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="git clone https://github.com/anti-ghostsec/retrorabbit
-cd retrorabbit
-cargo run --release -- ~/Videos"><pre>git clone https://github.com/anti-ghostsec/retrorabbit
-<span class="pl-c1">cd</span> retrorabbit
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="sudo apt install mpv ffmpeg
+cargo run --release -- ~/Videos"><pre>sudo apt install mpv ffmpeg
 cargo run --release -- <span class="pl-k">~</span>/Videos</pre></div>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Usage</h2><a id="usage" class="anchor" aria-label="Permalink: Usage" href="#usage"></a></div>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="retrorabbit [OPTIONS] [FOLDER...]
-
-  FOLDER          Media folders to scan (default: ~/Videos)
-  --channel N     Start on channel N
-  --guide         Open the TV guide
-  --channels      Open the channel editor
-  -h, --help      Show help"><pre class="notranslate"><code>retrorabbit [OPTIONS] [FOLDER...]
-
-  FOLDER          Media folders to scan (default: ~/Videos)
-  --channel N     Start on channel N
-  --guide         Open the TV guide
-  --channels      Open the channel editor
-  -h, --help      Show help
-</code></pre></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Keys</h2><a id="keys" class="anchor" aria-label="Permalink: Keys" href="#keys"></a></div>
 <markdown-accessiblity-table><table>
 <thead>
 <tr>
-<th>Key / mouse</th>
-<th>Does</th>
+<th></th>
+<th></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Up / Down, PgUp / PgDn</td>
+<td>Up / Down, 0-9</td>
 <td>Change channel</td>
 </tr>
 <tr>
-<td>0–9</td>
-<td>Type a channel number</td>
-</tr>
-<tr>
 <td>Backspace</td>
-<td>Back to the last channel</td>
+<td>Last channel</td>
 </tr>
 <tr>
-<td>G / C</td>
-<td>TV guide / channel editor</td>
+<td>G, C</td>
+<td>Guide, channel editor</td>
 </tr>
 <tr>
-<td>S / L / O</td>
-<td>Favorite channel / like what's on / favorites only</td>
-</tr>
-<tr>
-<td>I</td>
-<td>What's on</td>
+<td>L, S, O</td>
+<td>Like, favourite channel, favourites only</td>
 </tr>
 <tr>
 <td>M, + / −</td>
 <td>Mute, volume</td>
 </tr>
 <tr>
-<td>Mouse wheel, middle click</td>
-<td>Volume, mute</td>
-</tr>
-<tr>
-<td>N</td>
-<td>Even Volume on/off</td>
-</tr>
-<tr>
-<td>F, double-click</td>
+<td>F</td>
 <td>Full screen</td>
 </tr>
 </tbody>
 </table></markdown-accessiblity-table>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">How it works</h2><a id="how-it-works" class="anchor" aria-label="Permalink: How it works" href="#how-it-works"></a></div>
-<ul dir="auto">
-<li><strong>Schedule.</strong> A channel's playlist is built from its rules and played end to
-end, starting over (reshuffled) when it runs out. "Now" is just
-<code>(time since the epoch) mod (playlist length)</code>, so no schedule is ever saved.</li>
-<li><strong>Internet Archive.</strong> Each channel takes the 40 most-downloaded videos in its
-search, plus 80 picked at random from the next 1,000. If a stream drops,
-RetroRabbit reconnects on its own and picks up where the show is now. The random pick is seeded
-by the search, so it's the same on every run. Every channel loads a starter set
-first, so the whole guide fills in quickly, then the rest arrives in the
-background.</li>
-<li><strong>Video.</strong> On Linux and Windows, <code>mpv</code> draws into a window embedded in
-RetroRabbit's own (an X11 or Win32 child window), controlled over its IPC socket
-(a named pipe on Windows). macOS can't embed another program's window, so there
-libmpv runs inside RetroRabbit and renders into an OpenGL texture. On Android TV,
-ExoPlayer decodes into a texture, and the static hiss is made by RetroRabbit.
-controlled over its IPC socket.</li>
-<li><strong>UI.</strong> <a href="https://github.com/emilk/egui">egui</a>, styled as Windows 95.</li>
-</ul>
 <div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">License</h2><a id="license" class="anchor" aria-label="Permalink: License" href="#license"></a></div>
-<p dir="auto"><a href="https://github.com/anti-ghostsec/retrorabbit/blob/main/LICENSE">MIT</a>. The videos come from the Internet Archive and belong to their
-respective owners. RetroRabbit only streams them.</p>
+<p dir="auto"><a href="https://github.com/anti-ghostsec/retrorabbit/blob/main/LICENSE">MIT</a>. The videos belong to their owners; RetroRabbit only streams them from the Internet Archive.</p>
 </article></div>
 </article>
 <p><a href="https://github.com/anti-ghostsec/retrorabbit">retrorabbit on GitHub</a> · <a href="/#projects">More projects</a></p>

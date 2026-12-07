@@ -68,120 +68,36 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:22px 0;color:var
 <section class="hero" style="padding-top:12px">
 <h1>🐈 anoncat: a privacy-focused Matrix homeserver</h1>
 <p>anoncat: a privacy-focused Matrix homeserver (tuwunel fork)</p>
-<div class="facts"><span class="chip">Rust</span><span class="chip">Apache-2.0</span><span class="chip">Updated 2026-11-21</span></div>
+<div class="facts"><span class="chip">Rust</span><span class="chip">Apache-2.0</span><span class="chip">Updated 2026-12-07</span></div>
 <div class="btns"><a class="btn primary" href="https://github.com/anti-ghostsec/anoncat">View source on GitHub</a></div>
 </section>
 <article class="readme">
 <div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text">
 
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">A small, privacy-minded Matrix homeserver</h2><a id="a-small-privacy-minded-matrix-homeserver" class="anchor" aria-label="Permalink: A small, privacy-minded Matrix homeserver" href="#a-small-privacy-minded-matrix-homeserver"></a></div>
+<p dir="auto">A small, private Matrix homeserver</p>
 
 
-<p dir="auto">anoncat is the <a href="https://matrix.org/" rel="nofollow">Matrix</a> homeserver behind <code>anoncat.gleeze.com</code>. It works with
-any Matrix app (Element, FluffyChat, Whisker and others) and talks to the rest of the Matrix
-network like any other server.</p>
-<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Where it comes from</h3><a id="where-it-comes-from" class="anchor" aria-label="Permalink: Where it comes from" href="#where-it-comes-from"></a></div>
-<p dir="auto">anoncat started from a copy of the source code of <a href="https://github.com/matrix-construct/tuwunel">Tuwunel</a>,
-an open-source Matrix homeserver written in Rust, released under the Apache 2.0 licence. We took a
-copy of their code as our starting point rather than forking their repository, because anoncat is
-heading its own way: it is run for one community, with different priorities, and we didn't want to
-present it as part of their project or send them changes they never asked for.</p>
-<p dir="auto">All the credit for the homeserver underneath (federation, the database, the Matrix protocol
-work) belongs to the Tuwunel developers and to conduwuit and Conduit before them. Everything listed
-under "What anoncat adds" is our own work, and any problem in it is ours, not theirs. <strong>Please don't
-take questions or bug reports about anoncat to the Tuwunel developers.</strong></p>
-<p dir="auto">The licence and copyright notices of the original code are kept in <a href="https://github.com/anti-ghostsec/anoncat/blob/anoncat/LICENSE">LICENSE</a>. Files we
-changed are recorded in this repository's history.</p>
+<p dir="auto">anoncat is the <a href="https://matrix.org/" rel="nofollow">Matrix</a> homeserver behind <code>anoncat.gleeze.com</code>. It works with any Matrix app (Element, FluffyChat, <a href="https://github.com/anti-ghostsec/whisker">Whisker</a> and others) and federates with the rest of Matrix.</p>
+<p dir="auto">It started from a copy of <a href="https://github.com/matrix-construct/tuwunel">Tuwunel</a>'s source (Apache 2.0). The homeserver underneath is their work, and conduwuit's and Conduit's before them; what anoncat adds is ours. <strong>Please don't take anoncat questions or bugs to the Tuwunel developers.</strong></p>
 <div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">What anoncat adds</h3><a id="what-anoncat-adds" class="anchor" aria-label="Permalink: What anoncat adds" href="#what-anoncat-adds"></a></div>
-<p dir="auto"><strong>Privacy</strong></p>
 <ul dir="auto">
-<li>Client IP addresses are never stored, and are kept out of logs. Logs live in memory only.</li>
-<li>The server's software version and user count are not published.</li>
-<li>Location and camera details are removed from uploaded JPEG, PNG and WebP pictures. Other picture
-formats are not cleaned yet.</li>
-<li>Uploaded videos (MP4, MOV, WebM, MKV, AVI and others) lose their location, camera, dates, titles,
-chapters and GPS tracks; the picture and sound are copied untouched. If a video can't be cleaned,
-the upload stops with a warning that it may still carry those details; sending the same video
-again within 10 minutes sends it as it is. Videos over the video size limit (128 MiB by default) are too big to clean and are
-stored as they are, metadata included.</li>
-<li>Messages are deleted after 30 days, and messages with a picture, video or file after 90.
-Encrypted messages can't be told apart, so they go after 30.</li>
-<li>Presence (who is online) is off.</li>
-<li>Push notifications carry only the event and room IDs and the unread count, whatever the app asks
-for. The push service and the phone vendor never see the message, who sent it, or the room's name.</li>
-<li>New invite-only rooms and direct chats are end-to-end encrypted by default.</li>
-<li>Other servers can't look up the profiles (display names, avatars) of people here.</li>
-<li>All data (database, media, keys, logs) lives in an encrypted container that is locked after
-every restart and needs a passphrase to open.</li>
+<li>No client IP addresses stored, and logs kept in memory only</li>
+<li>Location and camera details stripped from uploaded pictures and videos</li>
+<li>Messages deleted after 30 days, and media messages after 90</li>
+<li>Push notifications that carry no message text, sender or room name</li>
+<li>Presence off, and new private rooms encrypted by default</li>
+<li>All data in an encrypted container that needs a passphrase after every restart</li>
+<li>An admin panel reachable only from the server itself, with backups, plugins and server-wide blocks</li>
+<li>Web sign-up with the server's own captcha, and an optional onion address</li>
+<li>Optional AI moderation, off by default (<a href="https://github.com/anti-ghostsec/anoncat/blob/anoncat/docs/anoncat-details.md">what it sends</a>)</li>
 </ul>
-<p dir="auto"><strong>Running the server</strong></p>
-<ul dir="auto">
-<li>An admin panel, reachable only from the server machine itself: users, rooms, reports, media,
-cleanup, backups, plugins and logs. Admins can send a message to everyone from it; each person
-gets it in their own notices room, which stays on this server.</li>
-<li>An optional onion address for apps and the web pages, set up with <code>ops/install/anoncat-onion</code>.
-Tor only connects outwards, so nothing is forwarded or published for it. Other servers still
-use the normal address.</li>
-<li>Sign-up from a web page with a captcha drawn by the server itself (no third-party captcha
-service), limited to a number of accounts an hour. Matrix apps signing up directly still need a
-registration token.</li>
-<li>Daily online database backups inside the encrypted container.</li>
-<li>Plugins that run in a WebAssembly sandbox, with each capability approved by an admin.</li>
-<li>Live updates that keep the listening socket open.</li>
-<li>Scripts for running the server from a home machine behind a VPN with a forwarded port
-(<code>ops/</code>).</li>
-</ul>
-<p dir="auto"><strong>Moderation</strong></p>
-<ul dir="auto">
-<li>
-<p dir="auto">Admins can block users, servers and rooms for the whole server. Blocked media is replaced with a
-stand-in picture.</p>
-</li>
-<li>
-<p dir="auto">Optional AI moderation, off unless an admin turns it on. When it is on, content is sent to a
-third-party, no-retention AI service to be checked. Matrix user IDs, room IDs,
-aliases and event IDs in it are swapped for placeholders first, and no server's name is sent,
-but the content itself has to be sent as it is, so the service can read it. What can be sent:</p>
-<ul dir="auto">
-<li>the text of messages, and pictures and video frames, in rooms that aren't end-to-end
-encrypted;</li>
-<li>pictures and videos uploaded here, and ones fetched from other servers when someone here opens
-them, wherever they were posted (end-to-end encrypted files can't be read, so they aren't);</li>
-<li>a room's name, topic, join rules, the words of its address (<code>#name</code>, without the server),
-and how many servers its members are on, when someone here joins it or they change,
-encrypted rooms included, since those aren't encrypted; and its latest messages when the room
-isn't encrypted;</li>
-<li>what people report with their app's Report button, and the reason they give;</li>
-<li>the admin's notes on judging, and the reported case a note was written about;</li>
-<li>for the admin panel's assistant, the admin's questions, a summary of the server's state, and
-the output of the commands it runs.</li>
-</ul>
-<p dir="auto">End-to-end encrypted messages can't be read by the server, so they are never sent.</p>
-</li>
-</ul>
-<p dir="auto"><strong>Speed</strong></p>
-<ul dir="auto">
-<li>The database cache is warmed at start-up, compaction output can be cached, and joined rooms load
-in parallel during sync.</li>
-<li><code>ops/bench</code> holds a repeatable benchmark used to choose the settings in <code>ops/config/anoncat.toml</code>.</li>
-</ul>
+<p dir="auto"><a href="https://github.com/anti-ghostsec/anoncat/blob/anoncat/docs/anoncat-details.md">docs/anoncat-details.md</a> has the full list.</p>
 <div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Using it</h3><a id="using-it" class="anchor" aria-label="Permalink: Using it" href="#using-it"></a></div>
-<p dir="auto">Sign up at <a href="https://anoncat.gleeze.com/register" rel="nofollow">https://anoncat.gleeze.com/register</a>, or in any Matrix app by entering
-<code>anoncat.gleeze.com</code> as the server. Read the rules and privacy page first:
-<a href="https://anoncat.gleeze.com/rules" rel="nofollow">https://anoncat.gleeze.com/rules</a>.</p>
-<p dir="auto">End-to-end encryption protects what you say from the server, its admins and anyone who gets hold
-of the machine. Turn it on for every room and direct message where it matters.</p>
+<p dir="auto">Sign up at <a href="https://anoncat.gleeze.com/register" rel="nofollow">https://anoncat.gleeze.com/register</a>, or enter <code>anoncat.gleeze.com</code> as the server in any Matrix app. Read the <a href="https://anoncat.gleeze.com/rules" rel="nofollow">rules and privacy page</a> first. Turn on end-to-end encryption wherever it matters: it keeps what you say from the server and its admins.</p>
 <div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Running your own</h3><a id="running-your-own" class="anchor" aria-label="Permalink: Running your own" href="#running-your-own"></a></div>
-<p dir="auto">anoncat is built and run the way Tuwunel is, so most of the <a href="https://matrix-construct.github.io/tuwunel/" rel="nofollow">Tuwunel
-documentation</a> still applies to the server itself.
-Start from <code>tuwunel-example.toml</code> for the full list of settings, and from <code>ops/config/anoncat.toml</code>
-for the settings anoncat uses. <code>ops/install/anoncat-install</code> sets up the encrypted container, the
-systemd units and the configuration.</p>
-<p dir="auto">The packaging folders (<code>debian/</code>, <code>rpm/</code>, <code>arch/</code>, <code>nix/</code>, <code>docker/</code>, <code>quadlet/</code>) are still
-Tuwunel's and have not been adapted for anoncat.</p>
+<p dir="auto">anoncat builds and runs like Tuwunel, so most of the <a href="https://matrix-construct.github.io/tuwunel/" rel="nofollow">Tuwunel documentation</a> applies. Start from <code>ops/config/anoncat.toml</code>, and use <code>ops/install/anoncat-install</code> to set up the encrypted container, systemd units and config. The <code>debian/</code>, <code>rpm/</code>, <code>arch/</code>, <code>nix/</code>, <code>docker/</code> and <code>quadlet/</code> folders are still Tuwunel's and haven't been adapted.</p>
 <div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Reporting a problem</h3><a id="reporting-a-problem" class="anchor" aria-label="Permalink: Reporting a problem" href="#reporting-a-problem"></a></div>
-<p dir="auto">For security problems, use <strong>Report a vulnerability</strong> on this repository's Security tab, so the
-report stays private. For anything else, open an issue here. See <a href="https://github.com/anti-ghostsec/anoncat/blob/anoncat/SECURITY.md">SECURITY.md</a>.</p>
+<p dir="auto">For security problems, use <strong>Report a vulnerability</strong> on the Security tab so the report stays private (<a href="https://github.com/anti-ghostsec/anoncat/blob/anoncat/SECURITY.md">SECURITY.md</a>). For anything else, open an issue.</p>
 
 
 

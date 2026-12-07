@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://raw.githubusercontent.com/anti-ghostsec/FerroOS/ferro-os/docs/screenshots/heavy-desktop.png">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "PawKey", "description": "Two-factor codes in an encrypted vault, with Wisp-style sync. Linux, Windows, macOS and Android, in Rust.", "url": "https://anti-ghostsec.github.io/pawkey/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Linux, Windows, macOS, Android", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@id": "https://anti-ghostsec.github.io/#author"}, "sameAs": ["https://github.com/anti-ghostsec/PawKey"], "softwareVersion": "v0.1.0", "downloadUrl": "https://github.com/anti-ghostsec/PawKey/releases/latest", "@id": "https://anti-ghostsec.github.io/pawkey/#app"}, {"@type": "SoftwareSourceCode", "name": "PawKey", "codeRepository": "https://github.com/anti-ghostsec/PawKey", "programmingLanguage": "Rust", "author": {"@id": "https://anti-ghostsec.github.io/#author"}, "targetProduct": {"@id": "https://anti-ghostsec.github.io/pawkey/#app"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://anti-ghostsec.github.io/"}, {"@type": "ListItem", "position": 2, "name": "PawKey", "item": "https://anti-ghostsec.github.io/pawkey/"}]}, {"@type": "Person", "@id": "https://anti-ghostsec.github.io/#author", "name": "anti-ghostsec", "url": "https://anti-ghostsec.github.io/", "sameAs": ["https://github.com/anti-ghostsec"]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "PawKey", "description": "Two-factor codes in an encrypted vault, with Wisp-style sync. Linux, Windows, macOS and Android, in Rust.", "url": "https://anti-ghostsec.github.io/pawkey/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Linux, Windows, macOS, Android", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@id": "https://anti-ghostsec.github.io/#author"}, "sameAs": ["https://github.com/anti-ghostsec/PawKey"], "softwareVersion": "v0.1.3", "downloadUrl": "https://github.com/anti-ghostsec/PawKey/releases/latest", "@id": "https://anti-ghostsec.github.io/pawkey/#app"}, {"@type": "SoftwareSourceCode", "name": "PawKey", "codeRepository": "https://github.com/anti-ghostsec/PawKey", "programmingLanguage": "Rust", "author": {"@id": "https://anti-ghostsec.github.io/#author"}, "targetProduct": {"@id": "https://anti-ghostsec.github.io/pawkey/#app"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://anti-ghostsec.github.io/"}, {"@type": "ListItem", "position": 2, "name": "PawKey", "item": "https://anti-ghostsec.github.io/pawkey/"}]}, {"@type": "Person", "@id": "https://anti-ghostsec.github.io/#author", "name": "anti-ghostsec", "url": "https://anti-ghostsec.github.io/", "sameAs": ["https://github.com/anti-ghostsec"]}]}</script>
 <style>
 :root{--bg:#fbfbf8;--fg:#1d1f21;--muted:#5d6166;--card:#fff;--line:#e3e3dc;--accent:#007a7a;--accent-ink:#fff;--code:#f1f1ec}
 @media (prefers-color-scheme:dark){:root{--bg:#121416;--fg:#e8e8e3;--muted:#9ea3a8;--card:#1a1d20;--line:#2b2f33;--accent:#3cbcbc;--accent-ink:#071414;--code:#202428}}
@@ -68,275 +68,46 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:22px 0;color:var
 <section class="hero" style="padding-top:12px">
 <h1>🔑 PawKey: two-factor codes in an encrypted vault, with sync</h1>
 <p>Two-factor codes in an encrypted vault, with Wisp-style sync. Linux, Windows, macOS and Android, in Rust.</p>
-<div class="facts"><span class="chip">Rust</span><span class="chip">Apache-2.0</span><span class="chip">Latest: v0.1.0</span><span class="chip">Updated 2026-11-20</span></div>
+<div class="facts"><span class="chip">Rust</span><span class="chip">Apache-2.0</span><span class="chip">Latest: v0.1.3</span><span class="chip">Updated 2026-12-07</span></div>
 <div class="btns"><a class="btn primary" href="https://github.com/anti-ghostsec/PawKey">View source on GitHub</a><a class="btn" href="https://github.com/anti-ghostsec/PawKey/releases/latest">Download</a></div>
 </section>
 <article class="readme">
 <div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text">
-<p dir="auto">Two-factor codes (the six digits a site asks for after your password),
-kept in a vault that's encrypted with your password and any keyfiles, on
-Linux, Windows, macOS and Android. Works with any site that offers an
-"authenticator app": GitHub, Google, Proton, Discord, your bank, and so
-on. Written in Rust: one core everywhere, a GTK 4 window on the desktops
-and a Kotlin app on Android, the way Wisp is built.</p>
-<blockquote>
-<p dir="auto"><strong>Heads up:</strong> PawKey is new and hasn't had a security audit. The codes
-are checked against the RFC test values, and the vault, sync and the
-Linux window have been tested, but it hasn't been used day to day yet.
-The Windows and macOS builds are made by GitHub Actions and haven't been
-run by anyone yet. See <a href="#what-it-doesnt-do-yet">What it doesn't do yet</a>.</p>
-</blockquote>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">How it works</h2><a id="how-it-works" class="anchor" aria-label="Permalink: How it works" href="#how-it-works"></a></div>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content=" ┌───────────────────────────────────────────────┐
- │ pawkey (GTK 4 window)                         │
- │  password + keyfiles ── Argon2id → key        │   ~/.local/share/pawkey/
- │  accounts ── XChaCha20-Poly1305 ──────────────┼──▶ pawkey.vault
- │  codes ── TOTP (RFC 6238), every second       │   (random bytes without
- │  QR codes ── read from a picture, offline     │    the password)
- │  sync (off unless turned on) ── AES-256-GCM ──┼──▶ xBrowserSync service
- └───────────────────────────────────────────────┘   (Wisp's sync)"><pre class="notranslate"><code> ┌───────────────────────────────────────────────┐
- │ pawkey (GTK 4 window)                         │
- │  password + keyfiles ── Argon2id → key        │   ~/.local/share/pawkey/
- │  accounts ── XChaCha20-Poly1305 ──────────────┼──▶ pawkey.vault
- │  codes ── TOTP (RFC 6238), every second       │   (random bytes without
- │  QR codes ── read from a picture, offline     │    the password)
- │  sync (off unless turned on) ── AES-256-GCM ──┼──▶ xBrowserSync service
- └───────────────────────────────────────────────┘   (Wisp's sync)
-</code></pre></div>
+<p dir="auto">Two-factor codes (the six digits a site asks for after your password) in an encrypted vault, for Linux, Windows, macOS and Android. It works with any site that offers an "authenticator app".</p>
+<p dir="auto">PawKey is new and hasn't had a security audit.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">What it does</h2><a id="what-it-does" class="anchor" aria-label="Permalink: What it does" href="#what-it-does"></a></div>
 <ul dir="auto">
-<li><strong>Codes are made on this PC</strong>, from each account's secret and the clock,
-as every authenticator app does. Nothing goes over the network unless
-you turn <a href="#sync">sync</a> on.</li>
-<li><strong>Setup QR codes</strong> are read from a picture: a screenshot of the site's
-setup page (copied, then <em>Paste a QR picture</em>), a saved image, or one
-dropped on the window. Or paste the <code>otpauth://</code> link or the secret key.</li>
+<li>Codes are made on your device; nothing goes online unless you turn sync on</li>
+<li>One vault file, encrypted with your password and any keyfiles (Argon2id and XChaCha20-Poly1305)</li>
+<li>Add an account by pasting its key, its <code>otpauth://</code> link or a picture of its QR code</li>
+<li>Optional end-to-end encrypted sync between devices, through the same xBrowserSync service as <a href="https://github.com/anti-ghostsec/wisp">Wisp</a></li>
+<li>Imports from Authy</li>
 </ul>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Encryption</h2><a id="encryption" class="anchor" aria-label="Permalink: Encryption" href="#encryption"></a></div>
-<p dir="auto">One file is ever written, <code>pawkey.vault</code>: in <code>~/.local/share/pawkey</code> on
-Linux, <code>%APPDATA%\PawKey</code> on Windows, <code>~/Library/Application Support/PawKey</code>
-on macOS, and the app's private storage on Android (left out of Android's
-backups).</p>
-<markdown-accessiblity-table><table>
-<thead>
-<tr>
-<th>What</th>
-<th>How</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Key</td>
-<td>Argon2id of the password (192 MiB, 3 passes, about a second a guess), with the keyfiles as its secret input</td>
-</tr>
-<tr>
-<td>Accounts</td>
-<td>Sealed with XChaCha20-Poly1305 under that key, a fresh random nonce at every save, the salt bound in</td>
-</tr>
-<tr>
-<td>File</td>
-<td>The salt, the nonce, the ciphertext and its tag: no magic number or anything else in the clear, so without the password it's random bytes</td>
-</tr>
-<tr>
-<td>Size</td>
-<td>Padded to 4 KiB steps, so it doesn't tell how many accounts there are</td>
-</tr>
-<tr>
-<td>Saving</td>
-<td>Written to a new file (readable by you only) and renamed over the old one: a crash leaves the old vault or the new one, never half</td>
-</tr>
-</tbody>
-</table></markdown-accessiblity-table>
-<p dir="auto">The sealing and the safe saving are <code>vaultkit</code>'s, from
-<a href="https://github.com/anti-ghostsec/deniable">deniable</a>, as in PurrDroid.
-Changing a single byte of the file makes it fail to open, the same way a
-wrong password does.</p>
-<p dir="auto">While PawKey is unlocked, the key and secrets are in memory; locking (the
-lock button, Ctrl+L, 5 minutes without use, or closing the window) wipes
-them. A copied code is cleared from the clipboard after 30 seconds, unless
-something else has been copied since.</p>
-<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Keyfiles</h3><a id="keyfiles" class="anchor" aria-label="Permalink: Keyfiles" href="#keyfiles"></a></div>
-<p dir="auto">Any number of files (or folders: every file directly in one) whose
-contents are needed as well as the password: the same scheme as Enclave
-and PurrDroid. Each keyfile is hashed with SHA-512 and goes into Argon2id
-as its secret input, so neither the password nor the keyfiles open anything
-alone. Their order doesn't matter. A keyfile must never change by a byte (a
-photo that gets edited or re-saved stops working), so keep copies. Drop
-them on the password box, or click <em>Keyfiles…</em>.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Sync</h2><a id="sync" class="anchor" aria-label="Permalink: Sync" href="#sync"></a></div>
-<p dir="auto">Optional, and off until you turn it on (☰ → <strong>Sync…</strong>): your accounts on
-every computer with PawKey, the same way <a href="https://github.com/anti-ghostsec/wisp">Wisp</a>
-syncs its bookmarks and logins, through an <a href="https://www.xbrowsersync.org" rel="nofollow">xBrowserSync</a>
-service. Everything is encrypted on this computer before it's sent; the
-service only stores a blob of random-looking bytes and a date.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Install</h2><a id="install" class="anchor" aria-label="Permalink: Install" href="#install"></a></div>
+<p dir="auto">From <a href="https://github.com/anti-ghostsec/PawKey/releases">Releases</a>:</p>
 <ul dir="auto">
-<li><strong>Make a new sync ID</strong> gets one from the service, with a random
-24-character password. To add another computer, open PawKey there and
-type the same sync ID and password under <em>use a sync ID you already
-have</em> (the Sync box shows them, with copy buttons).</li>
-<li><strong>Or use one you have</strong>, Wisp's included. PawKey's accounts are the
-entries whose title starts with <code>t_</code>; it never changes anything else, so
-Wisp's bookmarks (<code>b_</code>) and logins (<code>p_</code>) stay as they are. Keeping 2FA
-in the same place as your passwords does mean one sync password opens
-both factors, so a sync ID of its own is the safer choice.</li>
-<li><strong>When:</strong> on unlocking, after adding or deleting an account, when the
-sync button in the toolbar is clicked, and once a minute while unlocked
-(a tiny "has it changed?" request unless something changed here).</li>
-<li><strong>Two computers at once:</strong> accounts are told apart by a random id each
-has, and merged three ways (what's here, what's on the service, and what
-was there last time), so an account added on one computer and another
-deleted on the other both come through. If another computer saved in
-between, the service says so (409) and PawKey pulls theirs and merges
-again, as Wisp does.</li>
+<li><strong>Linux:</strong> unpack the <code>.tar.gz</code> and run <code>./install.sh</code> (needs GTK 4.12+ and libsoup 3)</li>
+<li><strong>Windows:</strong> unzip and run <code>PawKey\pawkey.exe</code></li>
+<li><strong>macOS:</strong> unzip and move it to Applications; the first time, right-click it and choose Open</li>
+<li><strong>Android 8+:</strong> install <code>android-arm64.apk</code></li>
 </ul>
-<p dir="auto">The format is Wisp's, which is xBrowserSync's own (v1.5+):</p>
-<markdown-accessiblity-table><table>
-<thead>
-<tr>
-<th></th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Key</td>
-<td>PBKDF2-HMAC-SHA256 of the sync password, salted with the sync ID, 250 000 rounds</td>
-</tr>
-<tr>
-<td>Data</td>
-<td>AES-256-GCM, a random 16-byte IV each save, base64; the bookmark tree as JSON inside</td>
-</tr>
-<tr>
-<td>An account</td>
-<td>A bookmark titled <code>t_Issuer (name)</code> whose description holds the account (secret included) as JSON; its link is the <code>otpauth://</code> link without the secret</td>
-</tr>
-<tr>
-<td>Service</td>
-<td>HTTPS only (or one on this computer, or a <code>.onion</code>)</td>
-</tr>
-</tbody>
-</table></markdown-accessiblity-table>
-<p dir="auto">The sync ID and password are kept in the vault, sealed with your PawKey
-password. The sync password is all that protects the copy on the
-service, and anyone with that copy can try passwords at PBKDF2's speed
-(much faster than Argon2id), which is why PawKey makes a long random one.
-Typing your own instead, make it as long. <em>Turn off sync…</em> forgets it on
-this computer; the accounts stay here and on the service.</p>
 <div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Using it</h2><a id="using-it" class="anchor" aria-label="Permalink: Using it" href="#using-it"></a></div>
 <ol dir="auto">
-<li><strong>The first time:</strong> type a password twice (and add any keyfiles), then
-<em>Create vault</em>.</li>
-<li><strong>Add an account</strong> (+ or Ctrl+N): on the site, turn on two-factor with
-an authenticator app. Take a screenshot of its QR code and click
-<em>Paste a QR picture</em>, or paste its setup key. Then type the code PawKey
-shows into the site, to finish.</li>
-<li><strong>Click an account</strong> to copy its code. The seconds left show next to
-it, and it turns red for the last five.</li>
+<li>Pick a password (and keyfiles if you like) and create the vault.</li>
+<li>Press + and paste the site's setup key, or copy a screenshot of its QR code and choose <em>Paste a QR picture</em>. Don't save that screenshot: it holds the secret.</li>
+<li>Click an account to copy its code.</li>
 </ol>
-<p dir="auto">Keep each site's <strong>recovery codes</strong> somewhere safe: they get you in if the
-vault is lost or the password forgotten. Back the vault up by copying
-<code>pawkey.vault</code>: it's useless without the password.</p>
-<p dir="auto"><strong>Forgot the password?</strong> The password box has <em>Reset PawKey…</em>: once RESET
-is typed it writes random bytes over the vault and removes it. There's no
-other way in.</p>
-<p dir="auto">The menu has <em>Sync…</em>, a <em>Dark theme</em> switch (on by default) and <em>Change
-password or keyfiles…</em>. <code>pawkey --vault PATH</code> opens a vault somewhere else.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Setting up</h2><a id="setting-up" class="anchor" aria-label="Permalink: Setting up" href="#setting-up"></a></div>
-<p dir="auto">The <a href="https://github.com/anti-ghostsec/PawKey/releases">releases</a> have it
-ready-made:</p>
-<ul dir="auto">
-<li><strong>Linux</strong> (x86_64): unpack the <code>.tar.gz</code> and run <code>./install.sh</code>. It goes
-in <code>~/.local/bin</code> and the Start menu, for your user only, nothing
-system-wide; <code>./install.sh --uninstall</code> removes it again (never the
-vault). Needs GTK 4.12+ and libsoup 3 (Debian 13, Ubuntu 24.04 and newer).</li>
-<li><strong>Windows</strong> (x86_64): unzip it anywhere and run <code>PawKey\pawkey.exe</code>. GTK
-comes with it; nothing is installed.</li>
-<li><strong>macOS</strong> (Apple Silicon): unzip it and move PawKey to Applications. It
-isn't notarized by Apple, so the first time, right-click it and choose
-<strong>Open</strong>.</li>
-<li><strong>Android</strong> (8.0 and newer): install the <code>android-arm64.apk</code>.</li>
-</ul>
-<p dir="auto">From the source on Linux, <code>./install.sh</code> builds it first; that needs Rust
-and the development files of GTK 4 and libsoup 3 (<code>libgtk-4-dev libsoup-3.0-dev</code> on Debian).</p>
-<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">On Android</h3><a id="on-android" class="anchor" aria-label="Permalink: On Android" href="#on-android"></a></div>
-<p dir="auto">The same vault format, codes and sync as the desktop, in an app of its own:</p>
-<ul dir="auto">
-<li><strong>Scan the QR code</strong> with the camera (the camera is used only while
-scanning, and nothing is saved), pick a picture of it, paste the setup
-link or key, or tap an <code>otpauth://</code> link in the browser.</li>
-<li>Tap an account to copy its code (Android 13+ keeps it out of the
-clipboard preview); long-press to delete it.</li>
-<li>Locks after 5 minutes without use, or 5 minutes in the background.
-Screenshots and screen recording of PawKey are blocked.</li>
-<li>To have the same accounts as your computer, turn sync on in one of them
-and type its sync ID and password into the other (☰ → <em>Sync…</em>).</li>
-<li>No keyfiles on Android yet: a vault there is opened with its password.</li>
-</ul>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">What it doesn't do yet</h2><a id="what-it-doesnt-do-yet" class="anchor" aria-label="Permalink: What it doesn't do yet" href="#what-it-doesnt-do-yet"></a></div>
-<ul dir="auto">
-<li>Google Authenticator's "export accounts" QR codes
-(<code>otpauth-migration://</code>) can't be read yet: add each account from its own
-setup code.</li>
-<li>Counter-based codes (HOTP) aren't supported, only time-based ones (TOTP,
-which is what nearly every site uses). Steam's own code format isn't
-either.</li>
-<li>Accounts can't be renamed or reordered yet (delete and add again).</li>
-<li>On the desktops, QR codes are read from pictures, not the camera. On
-Android the camera scanner hasn't been tried on a real phone yet.</li>
-<li>The Windows and macOS builds haven't been run yet, and the macOS one is
-for Apple Silicon only (not Intel Macs).</li>
-<li>No duress password or hidden vault (PurrDroid has both).</li>
-<li>Sync has been tested against a stand-in xBrowserSync service and with
-Wisp's own sync code, not yet against api.xbrowsersync.org itself.</li>
-<li>An account changed on two computers at once keeps this computer's
-version (accounts can't be edited yet anyway, only added and deleted).</li>
-<li>GTK (and Android) keep their own copies of what's typed into the
-password box, which PawKey can't wipe; nothing keeps secrets out of swap.</li>
-<li>Rolling the whole vault file back to an older copy of itself isn't
-detected.</li>
-</ul>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Building</h2><a id="building" class="anchor" aria-label="Permalink: Building" href="#building"></a></div>
+<p dir="auto">Keep each site's recovery codes somewhere safe. To back up, copy <code>pawkey.vault</code>; it is useless without the password. A forgotten password can't be recovered.</p>
+<p dir="auto"><a href="https://github.com/anti-ghostsec/PawKey/blob/main/docs/DETAILS.md">docs/DETAILS.md</a> covers the encryption, sync, moving over from Authy and what PawKey can't do yet.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Build</h2><a id="build" class="anchor" aria-label="Permalink: Build" href="#build"></a></div>
 <div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="cargo build --release
-cargo test               # the window tests need a display; they skip themselves without one
-android/build-android.sh arm64-v8a   # phones; x86_64 for the emulator"><pre>cargo build --release
-cargo <span class="pl-c1">test</span>               <span class="pl-c"><span class="pl-c">#</span> the window tests need a display; they skip themselves without one</span>
-android/build-android.sh arm64-v8a   <span class="pl-c"><span class="pl-c">#</span> phones; x86_64 for the emulator</span></pre></div>
-<p dir="auto">Android needs the SDK with NDK 29, a JDK (17 or newer), cargo-ndk and the
-Rust Android targets, as Wisp's does (<code>ANDROID_HOME</code>, default
-<code>~/.local/opt/android-sdk</code>). A <code>v*</code> tag (matching the version in
-<code>Cargo.toml</code>) has GitHub build the release for every platform, with
-<code>packaging/windows.sh</code> and <code>packaging/macos.sh</code> putting GTK in with the
-program, and a signed build provenance for each file (<code>gh attestation verify FILE --repo anti-ghostsec/PawKey</code>). The Android APKs are signed with
-PawKey's own key (GitHub secrets <code>ANDROID_KEYSTORE</code> and
-<code>ANDROID_KEYSTORE_PASSWORD</code>, checked against <code>android/release-cert.sha256</code>);
-without the key, the release ships without them.</p>
-<markdown-accessiblity-table><table>
-<thead>
-<tr>
-<th>Part</th>
-<th>What it is</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>crates/core</code></td>
-<td>TOTP codes, <code>otpauth://</code> links, QR codes, keyfiles, the vault, and sync (format, merging)</td>
-</tr>
-<tr>
-<td><code>crates/pawkey</code></td>
-<td>The desktop program: the GTK 4 window, its dialogs, and sync over libsoup</td>
-</tr>
-<tr>
-<td><code>android/rust</code></td>
-<td><code>pawkey-ffi</code>: the core for Android, with Kotlin bindings (UniFFI)</td>
-</tr>
-<tr>
-<td><code>android/app</code></td>
-<td>The Android app (Kotlin): the screens, the camera scanner, HTTPS for sync</td>
-</tr>
-</tbody>
-</table></markdown-accessiblity-table>
+cargo test
+android/build-android.sh arm64-v8a"><pre>cargo build --release
+cargo <span class="pl-c1">test</span>
+android/build-android.sh arm64-v8a</pre></div>
+<p dir="auto">The desktop build needs <code>libgtk-4-dev libsoup-3.0-dev</code>. Android needs the SDK with NDK 29, JDK 17+ and cargo-ndk.</p>
 <div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">License</h2><a id="license" class="anchor" aria-label="Permalink: License" href="#license"></a></div>
-<p dir="auto">MIT or Apache-2.0, as you prefer.</p>
+<p dir="auto">MIT or Apache-2.0, at your option.</p>
 </article></div>
 </article>
 <p><a href="https://github.com/anti-ghostsec/PawKey">PawKey on GitHub</a> · <a href="/#projects">More projects</a></p>

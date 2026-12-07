@@ -68,86 +68,37 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:22px 0;color:var
 <section class="hero" style="padding-top:12px">
 <h1>⬇️ vidgrab: LibreWolf and Firefox add-on to download videos with yt-dlp</h1>
 <p>LibreWolf/Firefox add-on that downloads videos from YouTube and 1000+ sites via yt-dlp</p>
-<div class="facts"><span class="chip">Python</span><span class="chip">Updated 2026-11-13</span></div>
+<div class="facts"><span class="chip">Python</span><span class="chip">Updated 2026-12-07</span></div>
 <div class="btns"><a class="btn primary" href="https://github.com/anti-ghostsec/vidgrab">View source on GitHub</a></div>
 </section>
 <article class="readme">
 <div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text">
-<p dir="auto">A LibreWolf / Firefox add-on that downloads videos from YouTube and the
-1000+ other sites <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> supports
-(PeerTube, Odysee, Rumble, BitChute, Vimeo, Dailymotion, Twitch VODs, …).</p>
-<p dir="auto">Old in-browser downloaders keep breaking because YouTube changes its player
-code every few weeks. VidGrab hands the actual downloading to yt-dlp, which is
-updated within days of every change — when something breaks, click
-<strong>Update yt-dlp</strong> in settings instead of waiting for an add-on update.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">How it works</h2><a id="how-it-works" class="anchor" aria-label="Permalink: How it works" href="#how-it-works"></a></div>
-<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="extension (popup, right-click menu, stream sniffer)
-   │  native messaging
-   ▼
-host/vidgrab_host.py  ──►  yt-dlp  ──►  ffmpeg  ──►  ~/Downloads"><pre class="notranslate"><code>extension (popup, right-click menu, stream sniffer)
-   │  native messaging
-   ▼
-host/vidgrab_host.py  ──►  yt-dlp  ──►  ffmpeg  ──►  ~/Downloads
+<p dir="auto">A LibreWolf and Firefox add-on that downloads videos from YouTube and the 1000+ other sites <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> supports.</p>
+<p dir="auto">YouTube changes its player every few weeks, which breaks in-browser downloaders. VidGrab leaves the downloading to yt-dlp, so when a site stops working you press <strong>Update yt-dlp</strong> in settings instead of waiting for a new add-on.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="add-on  →  host/vidgrab_host.py  →  yt-dlp  →  ffmpeg  →  ~/Downloads"><pre class="notranslate"><code>add-on  →  host/vidgrab_host.py  →  yt-dlp  →  ffmpeg  →  ~/Downloads
 </code></pre></div>
 <div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Install</h2><a id="install" class="anchor" aria-label="Permalink: Install" href="#install"></a></div>
-<ol dir="auto">
-<li>
-<p dir="auto">Install the helper and yt-dlp:</p>
-<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="./install.sh --fetch-ytdlp"><pre>./install.sh --fetch-ytdlp</pre></div>
-<p dir="auto">You also need <code>ffmpeg</code> (<code>sudo apt install ffmpeg</code>) for HD video (YouTube
-serves video and audio separately above 360p) and MP3 conversion.</p>
-</li>
-<li>
-<p dir="auto">Build the add-on:</p>
-<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="./build.sh"><pre>./build.sh</pre></div>
-</li>
-<li>
-<p dir="auto">Install it in LibreWolf. LibreWolf lets you run unsigned add-ons permanently:</p>
-<ul dir="auto">
-<li>open <code>about:config</code>, set <code>xpinstall.signatures.required</code> to <code>false</code></li>
-<li>open <code>about:addons</code> → gear icon → <strong>Install Add-on From File…</strong> → pick <code>dist/vidgrab.xpi</code></li>
-</ul>
-<p dir="auto">For quick testing without that change, use <code>about:debugging</code> →
-<strong>This LibreWolf</strong> → <strong>Load Temporary Add-on…</strong> → pick <code>extension/manifest.json</code>
-(removed again when the browser restarts).</p>
-</li>
-</ol>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="./install.sh --fetch-ytdlp   # the helper and yt-dlp
+sudo apt install ffmpeg      # for HD video and MP3
+./build.sh                   # makes dist/vidgrab.xpi"><pre>./install.sh --fetch-ytdlp   <span class="pl-c"><span class="pl-c">#</span> the helper and yt-dlp</span>
+sudo apt install ffmpeg      <span class="pl-c"><span class="pl-c">#</span> for HD video and MP3</span>
+./build.sh                   <span class="pl-c"><span class="pl-c">#</span> makes dist/vidgrab.xpi</span></pre></div>
+<p dir="auto">In LibreWolf, set <code>xpinstall.signatures.required</code> to <code>false</code> in <code>about:config</code>, then install <code>dist/vidgrab.xpi</code> from <code>about:addons</code> → gear → <strong>Install Add-on From File…</strong></p>
 <div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Use</h2><a id="use" class="anchor" aria-label="Permalink: Use" href="#use"></a></div>
 <ul dir="auto">
-<li><strong>Toolbar button</strong> → choose quality → <strong>Download</strong> downloads the video on the current page.</li>
-<li><strong>Right-click</strong> a page or a link → <em>Download video on this page</em> / <em>Download linked video</em> / <em>…as MP3</em>.</li>
-<li>On sites yt-dlp doesn't know, the toolbar icon shows a green dot when it
-spots a video stream (MP4, WebM, HLS <code>.m3u8</code>, DASH <code>.mpd</code>); the popup lists
-them under <em>Detected media streams</em>. Start the video playing first so the
-page actually requests the stream.</li>
+<li>The toolbar button downloads the video on the page, in the quality you pick</li>
+<li>Right-click a page or link to download it, or save it as MP3</li>
+<li>On sites yt-dlp doesn't know, a green dot means it spotted a video stream (start the video first)</li>
 </ul>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Settings</h2><a id="settings" class="anchor" aria-label="Permalink: Settings" href="#settings"></a></div>
-<p dir="auto">Download folder, default quality, file name template, playlists, subtitles,
-embedded metadata/thumbnail, SponsorBlock, and extra yt-dlp arguments.
-Extra arguments take download, format, subtitle and file-name options only
-(<code>--limit-rate</code>, <code>-N</code>, <code>-f</code>, <code>--sub-langs</code>, …): ones that run programs or
-reach other files (<code>--exec</code>, <code>-o</code>, <code>--config-locations</code>, …) are refused, the
-file name template must stay inside the download folder, and the yt-dlp
-path must name a <code>yt-dlp</code> program. <code>python3 tests/test_host.py</code> checks this.</p>
-<p dir="auto"><strong>Age-restricted, members-only, or "Sign in to confirm you're not a bot"
-errors</strong> are handled automatically: when a site asks for a login, VidGrab
-retries using your LibreWolf cookies. The helper finds the profile of the
-running browser by itself (shown on the settings page). Change this under
-<em>Use my LibreWolf login</em>, or set <em>Cookie source override</em> if it picks the
-wrong profile.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Troubleshooting</h2><a id="troubleshooting" class="anchor" aria-label="Permalink: Troubleshooting" href="#troubleshooting"></a></div>
+<p dir="auto">Settings cover the folder, quality, file names, playlists, subtitles, SponsorBlock and extra yt-dlp options. Options that run programs or write outside the download folder are refused. When a site wants you signed in, VidGrab retries with your LibreWolf cookies.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Trouble</h2><a id="trouble" class="anchor" aria-label="Permalink: Trouble" href="#trouble"></a></div>
 <ul dir="auto">
-<li><strong>"Native helper not found"</strong> — run <code>./install.sh</code> again and restart LibreWolf.
-Check <code>~/.librewolf/native-messaging-hosts/vidgrab.json</code> exists.</li>
-<li><strong>A site stopped working</strong> — Settings → <em>Update yt-dlp</em>.</li>
-<li><strong>Flatpak LibreWolf</strong> — the sandbox blocks native helpers. Use the distro
-package/AppImage, or put the manifest in
-<code>~/.var/app/io.gitlab.librewolf-community/.librewolf/native-messaging-hosts/</code>
-and grant <code>flatpak override --user --talk-name=org.freedesktop.Flatpak io.gitlab.librewolf-community</code>
-(then the host must call out via <code>flatpak-spawn --host</code>; not supported out of the box).</li>
-<li><strong>Uninstall the helper</strong> — <code>./install.sh --uninstall</code>.</li>
+<li><strong>"Native helper not found":</strong> run <code>./install.sh</code> again and restart LibreWolf</li>
+<li><strong>A site stopped working:</strong> Settings → Update yt-dlp</li>
+<li><strong>Flatpak LibreWolf:</strong> its sandbox blocks the helper; use the distro package or AppImage</li>
+<li><strong>Uninstall:</strong> <code>./install.sh --uninstall</code></li>
 </ul>
-<p dir="auto">Only download content you have the right to download.</p>
+<p dir="auto">Only download what you have the right to.</p>
 </article></div>
 </article>
 <p><a href="https://github.com/anti-ghostsec/vidgrab">vidgrab on GitHub</a> · <a href="/#projects">More projects</a></p>

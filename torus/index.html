@@ -68,141 +68,41 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:22px 0;color:var
 <section class="hero" style="padding-top:12px">
 <h1>🍩 Torus: host a website as a Tor onion service from your PC or Android phone</h1>
 <p>Build a website and host it as a Tor onion service from your own Windows PC or Android phone. No server, no domain, no account.</p>
-<div class="facts"><span class="chip">Rust</span><span class="chip">Apache-2.0</span><span class="chip">Latest: v0.1.10</span><span class="chip">Updated 2026-11-21</span></div>
+<div class="facts"><span class="chip">Rust</span><span class="chip">Apache-2.0</span><span class="chip">Latest: v0.1.10</span><span class="chip">Updated 2026-12-07</span></div>
 <div class="btns"><a class="btn primary" href="https://github.com/anti-ghostsec/Torus">View source on GitHub</a><a class="btn" href="https://github.com/anti-ghostsec/Torus/releases/latest">Download</a></div>
 </section>
 <article class="readme">
 <div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text">
-<p dir="auto">Build a website and host it as a Tor onion service, from your own Windows PC or Android phone. No server, no domain, no hosting company, and no account anywhere.</p>
+<p dir="auto">Build a website and host it as a Tor onion service from your own Windows PC or Android phone. You need no server, no domain and no account anywhere.</p>
 <div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">What you can make</h2><a id="what-you-can-make" class="anchor" aria-label="Permalink: What you can make" href="#what-you-can-make"></a></div>
-<p dir="auto">Start from a ready-made site and change it in the editor:</p>
+<p dir="auto">Start from a ready-made site and change it in the editor: a video site, a board, a microblog, a wiki or a pastebin. Sites can have member accounts with moderation and picture puzzles to keep bots out, and a built-in Monero wallet can take payments. Pages are plain HTML and CSS with no scripts, and a checker refuses to publish anything that would leak.</p>
+<p dir="auto">You can also mine a vanity onion address that starts with letters you choose.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Safety</h2><a id="safety" class="anchor" aria-label="Permalink: Safety" href="#safety"></a></div>
 <ul dir="auto">
-<li><strong>Video site</strong>: uploads of up to 10 GB, each one re-encoded before anyone can watch it, so it carries no traces of the camera or app that made it.</li>
-<li><strong>Board</strong> and <strong>microblog</strong>: posts, feeds and view counts.</li>
-<li><strong>Wiki</strong> and <strong>pastebin</strong>.</li>
+<li>Sites, keys, visitor data and the wallet live in one encrypted vault</li>
+<li>Each site is served by a sandboxed process that never sees the vault or your passphrase</li>
+<li>What visitors submit is sealed with post-quantum encryption that only the vault can open</li>
+<li>Tor runs inside the app (Arti), with nothing listening on your machine</li>
+<li>Auto-lock, a panic action and a decoy passphrase that opens an empty vault</li>
 </ul>
-<p dir="auto">Sites can have <strong>member accounts</strong>, with moderation (blocked words, approving new accounts) and picture puzzles to keep bots out. A <strong>Monero wallet</strong> kept in the vault lets a site take payments: each site gets an account of its own and each of its users gets a separate address, so nobody looking at the chain can link them.</p>
-<p dir="auto">Pages are plain HTML and CSS, with no scripts and no third-party requests. A built-in checker refuses to publish a page that would leak.</p>
-<p dir="auto">You can also mine a <strong>vanity onion address</strong> that starts with letters you choose.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">How it keeps you safe</h2><a id="how-it-keeps-you-safe" class="anchor" aria-label="Permalink: How it keeps you safe" href="#how-it-keeps-you-safe"></a></div>
-<ul dir="auto">
-<li><strong>Everything is in one encrypted vault.</strong> Sites, keys, visitor data and the wallet are encrypted with Argon2id and XChaCha20-Poly1305. Nothing is readable on disk without your passphrase.</li>
-<li><strong>The network-facing part is sandboxed.</strong> Each site runs in its own host process that gets finished pages and its one onion key, and nothing else: never the vault, your passphrase or other sites. On Windows it runs in an AppContainer. On Linux and Android it runs under Landlock and seccomp.</li>
-<li><strong>Visitors' submissions are sealed.</strong> What visitors send to a sealed collection is encrypted to a key that only the vault holds, using a hybrid of a classical and a post-quantum key agreement. Someone who seizes or breaks into the host can't read it.</li>
-<li><strong>Tor runs inside the app</strong> (Arti), so there's no listening socket at all. Tor's own state is kept encrypted too.</li>
-<li><strong>Nothing about your machine reaches visitors.</strong> Responses carry a small, fixed set of headers, with no clocks, software versions or file times.</li>
-<li><strong>Under pressure:</strong> auto-lock, a panic action, and a decoy passphrase that opens a separate, empty vault.</li>
-<li><strong>Backups:</strong> encrypted backup and restore of everything, or export and import of a single site.</li>
-</ul>
+<p dir="auto">Torus hasn't been audited. Your device has to stay online for your sites to be reachable, and hosting from home can be traced by timing, so don't rely on it alone if being identified could put you in danger.</p>
 <div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Get it</h2><a id="get-it" class="anchor" aria-label="Permalink: Get it" href="#get-it"></a></div>
 <p dir="auto">Download from <a href="https://github.com/anti-ghostsec/Torus/releases">Releases</a> and check it against <code>SHA256SUMS.txt</code>.</p>
-<markdown-accessiblity-table><table>
-<thead>
-<tr>
-<th>On</th>
-<th>Download</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Windows 10 or 11</strong></td>
-<td><code>Torus_*_windows_portable.zip</code>: unzip anywhere on an NTFS drive and run <code>Torus\torus.exe</code>. Nothing is installed or written outside that folder.</td>
-</tr>
-<tr>
-<td><strong>Android (64-bit ARM)</strong></td>
-<td><code>Torus_*_arm64.apk</code></td>
-</tr>
-</tbody>
-</table></markdown-accessiblity-table>
-<p dir="auto">The builds aren't code-signed yet, so Windows SmartScreen warns the first time you run it: choose "More info", then "Run anyway".</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Known limits</h2><a id="known-limits" class="anchor" aria-label="Permalink: Known limits" href="#known-limits"></a></div>
 <ul dir="auto">
-<li>Torus hasn't been audited by an independent security firm. Don't rely on it alone if being identified could put you in danger.</li>
-<li>On Android systems without Landlock, a site's files can't be confined. The editor tells you when this happens.</li>
-<li>Your device has to stay on and online for your sites to be reachable.</li>
-<li>Hosting from home can be traced by timing. Someone who can watch your internet connection, or who already suspects you, can compare when your site goes offline or gets busy with when your connection does. Torus turns on Tor's defences against locating a service (vanguards), which make this harder, not impossible; power cuts and restarts that take the site down with your connection are the usual giveaway.</li>
+<li><strong>Windows 10 or 11:</strong> unzip <code>Torus_*_windows_portable.zip</code> on an NTFS drive and run <code>Torus\torus.exe</code>. SmartScreen warns the first time: choose More info, then Run anyway.</li>
+<li><strong>Android (64-bit ARM):</strong> install <code>Torus_*_arm64.apk</code>.</li>
 </ul>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Layout</h2><a id="layout" class="anchor" aria-label="Permalink: Layout" href="#layout"></a></div>
-<markdown-accessiblity-table><table>
-<thead>
-<tr>
-<th>Crate</th>
-<th>What it does</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>crates/core</code></td>
-<td>The site model, the no-script HTML compiler and the leak checker</td>
-</tr>
-<tr>
-<td><code>crates/runtime</code></td>
-<td>Serves a site: pages, records, files and accounts</td>
-</tr>
-<tr>
-<td><code>crates/host</code>, <code>crates/host-api</code></td>
-<td>The sandboxed process that faces the network, and how the editor talks to it</td>
-</tr>
-<tr>
-<td><code>crates/tor</code></td>
-<td>Publishes sites as onion services with Arti</td>
-</tr>
-<tr>
-<td><code>crates/onion-key</code></td>
-<td>Makes onion keys and derives their addresses, with no networking code</td>
-</tr>
-<tr>
-<td><code>crates/vault</code></td>
-<td>The encrypted single-file vault</td>
-</tr>
-<tr>
-<td><code>crates/seal</code></td>
-<td>Post-quantum hybrid encryption for visitor submissions</td>
-</tr>
-<tr>
-<td><code>crates/wallet</code></td>
-<td>The Monero wallet</td>
-</tr>
-<tr>
-<td><code>crates/gateway</code></td>
-<td><code>torus-gateway</code>: publishes any web app already running on the machine as an onion service, and mines vanity addresses from the command line</td>
-</tr>
-<tr>
-<td><code>app/</code></td>
-<td>The Tauri editor app</td>
-</tr>
-<tr>
-<td><code>patches/</code></td>
-<td>Patched copies of <code>wry</code>, <code>fs-mistrust</code> and <code>saturating-time</code></td>
-</tr>
-</tbody>
-</table></markdown-accessiblity-table>
-<p dir="auto">Building it yourself is covered in <a href="https://github.com/anti-ghostsec/Torus/blob/main/BUILDING.md">BUILDING.md</a>.</p>
-<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Publishing another web app</h2><a id="publishing-another-web-app" class="anchor" aria-label="Permalink: Publishing another web app" href="#publishing-another-web-app"></a></div>
-<p dir="auto">The editor can put a web app that already runs on this computer online at an onion
-address of its own: <strong>Apps on this computer</strong>, in the site settings. Give it a name and
-the port the app listens on, pick a new or saved address (mined, or imported from an
-address file or from Tor's own <code>hs_ed25519_secret_key</code>), and publish it. It runs in a
-confined host of its own, with its own Tor bookkeeping, like a site's.</p>
-<p dir="auto">The same works without the editor: <code>torus-gateway</code> puts the app online as an onion
-service, with Tor inside the process and nothing listening for visitors:</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Publishing an app you already run</h2><a id="publishing-an-app-you-already-run" class="anchor" aria-label="Permalink: Publishing an app you already run" href="#publishing-an-app-you-already-run"></a></div>
+<p dir="auto"><code>torus-gateway</code> puts any web app listening on 127.0.0.1 online as an onion service:</p>
 <div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="cargo build --release -p torus-gateway
-torus-gateway address --key onion.key                 # prints the address (makes a key if needed)
-torus-gateway mine --key onion.key PREFIX...          # vanity address; --replace to overwrite
-torus-gateway serve --key onion.key --data tor --to 127.0.0.1:3000   # --with-parent: exit when stdin closes"><pre>cargo build --release -p torus-gateway
-torus-gateway address --key onion.key                 <span class="pl-c"><span class="pl-c">#</span> prints the address (makes a key if needed)</span>
-torus-gateway mine --key onion.key PREFIX...          <span class="pl-c"><span class="pl-c">#</span> vanity address; --replace to overwrite</span>
-torus-gateway serve --key onion.key --data tor --to 127.0.0.1:3000   <span class="pl-c"><span class="pl-c">#</span> --with-parent: exit when stdin closes</span></pre></div>
-<p dir="auto">The key file holds the service's secret identity (64 bytes, the same as the part of
-Tor's <code>hs_ed25519_secret_key</code> after its 32-byte header). Like Tor, the gateway refuses
-a key file other users of the machine could read. Only one gateway runs per Tor folder,
-and with <code>--with-parent</code> it never outlives the program that started it.</p>
-<p dir="auto">Either way, Torus only carries visitors' connections: the app behind it is not confined
-or checked for leaks, so it must be safe to put online itself and listen on 127.0.0.1
-only. Each circuit may hold 64 streams at once and each service 1024; a forwarded stream
-silent for two minutes is closed.</p>
+torus-gateway serve --key onion.key --data tor --to 127.0.0.1:3000
+torus-gateway mine --key onion.key PREFIX    # vanity address"><pre>cargo build --release -p torus-gateway
+torus-gateway serve --key onion.key --data tor --to 127.0.0.1:3000
+torus-gateway mine --key onion.key PREFIX    <span class="pl-c"><span class="pl-c">#</span> vanity address</span></pre></div>
+<p dir="auto">The editor does the same under <strong>Apps on this computer</strong>. Torus only carries the connections, so the app itself must be safe to put online.</p>
+<p dir="auto">Building from source is in <a href="https://github.com/anti-ghostsec/Torus/blob/main/BUILDING.md">BUILDING.md</a>.</p>
 <div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">License</h2><a id="license" class="anchor" aria-label="Permalink: License" href="#license"></a></div>
-<p dir="auto">MIT or Apache-2.0, at your choice.</p>
+<p dir="auto">MIT or Apache-2.0, at your option.</p>
 </article></div>
 </article>
 <p><a href="https://github.com/anti-ghostsec/Torus">Torus on GitHub</a> · <a href="/#projects">More projects</a></p>
